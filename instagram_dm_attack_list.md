@@ -349,9 +349,9 @@ https://wakonyosai.com
 
 ---
 ### [9] 浅草 駒形 前川 （浅草 / 鰻・割烹）
-- **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨アプローチ**: **Instagram DM / 電話**
-- **公式サイト**: [https://www.unagi-maekawa.com/](https://www.unagi-maekawa.com/)
+- **ステータス**: `送信済（2026/11/29 Webフォーム）`
+- **推奨アプローチ**: **Webフォーム / Instagram DM**
+- **公式サイト**: [https://komagata-maekawa.com/](https://komagata-maekawa.com/)
 - **電話番号**: `03-3841-6314`
 - **公式Instagram**: [@komagata_maekawa](https://www.instagram.com/komagata_maekawa/)
 - **客単価**: 1万円〜1.5万円
