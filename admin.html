@@ -993,6 +993,7 @@ body {
           <th>ご希望相談日時</th>
           <th>形式</th>
           <th>対応ステータス</th>
+          <th>カレンダー連携</th>
         </tr>
       </thead>
       <tbody id="bookingTableBody">
@@ -1290,7 +1291,7 @@ function renderBookings(leads) {
   if (!leads || leads.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="8" style="text-align: center; padding: 48px 20px; color: var(--text-muted);">
+        <td colspan="9" style="text-align: center; padding: 48px 20px; color: var(--text-muted);">
           <div style="font-size: 1.8rem; margin-bottom: 8px;">📭</div>
           <div style="font-weight: 600; color: #CBD5E1; margin-bottom: 4px;">現在、予約・相談のお申込みはありません（0件）</div>
           <div style="font-size: 0.8rem;">公開サイトの予約フォームから送信された申込データがここに自動反映されます。</div>
@@ -1311,6 +1312,7 @@ function renderBookings(leads) {
     const isInquiry = l.planType && (l.planType.includes("質問") || l.planType.includes("確認"));
     const badgeClass = isSprint ? "badge-plan-sprint" : (isInquiry ? "badge-plan-inquiry" : "badge-plan-free");
     const icon = isSprint ? "🔥" : (isInquiry ? "💬" : "☕");
+    const leadParam = encodeURIComponent(JSON.stringify(l));
 
     return `
       <tr>
@@ -1328,6 +1330,11 @@ function renderBookings(leads) {
           ${l.message ? `<div style="color: #CBD5E1; font-size: 0.75rem; margin-top: 4px; padding: 4px 6px; background: rgba(255,255,255,0.05); border-radius: 4px; border-left: 2px solid #C084FC; white-space: normal; line-height: 1.35; max-width: 240px;">${l.message}</div>` : ''}
         </td>
         <td><span class="status-badge-lead">${l.status || '新規受付'}</span></td>
+        <td>
+          <button type="button" class="btn-pill" style="padding: 4px 10px; font-size: 0.75rem; background: rgba(56, 189, 248, 0.15); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 4px;" onclick="addLeadToCalendar('${leadParam}')" title="クリックするとMacのカレンダーにこの予約を自動登録します">
+            <span>📅</span> Macカレンダー登録
+          </button>
+        </td>
       </tr>
     `;
   }).join('');
@@ -1352,6 +1359,59 @@ function filterBookings() {
     (l.email || '').toLowerCase().includes(query)
   );
   renderBookings(filtered);
+}
+
+// 📅 Mac/iPhoneカレンダー (.ics) ワンクリック自動登録機能
+function addLeadToCalendar(leadParam) {
+  try {
+    const l = typeof leadParam === 'string' ? JSON.parse(decodeURIComponent(leadParam)) : leadParam;
+    const title = `【${l.planType || '無料相談'}】${l.storeName || ''} 様 (${l.name || ''} 様)`;
+    const desc = `プラン: ${l.planType || '-'}\n店舗名: ${l.storeName || '-'}\nお名前: ${l.name || '-'} 様\nメール: ${l.email || '-'}\n電話: ${l.phone || '-'}\n形式: ${l.format || '-'}\n内容:\n${l.message || 'なし'}`;
+    
+    // 日時パース (例: "2026-11-30 15:00" または "2026/11/30 15:00")
+    let startStr = "", endStr = "";
+    if (l.dateTime || l.datetime) {
+      const dtStr = (l.dateTime || l.datetime).replace(/\//g, '-');
+      const parts = dtStr.split(' ');
+      if (parts.length >= 2) {
+        const [y, m, d] = parts[0].split('-').map(Number);
+        const [hh, mm] = parts[1].split(':').map(Number);
+        const start = new Date(y, m - 1, d, hh, mm, 0);
+        const end = new Date(start.getTime() + 45 * 60 * 1000);
+        const pad2 = (n) => String(n).padStart(2, '0');
+        startStr = `${start.getFullYear()}${pad2(start.getMonth() + 1)}${pad2(start.getDate())}T${pad2(start.getHours())}${pad2(start.getMinutes())}00`;
+        endStr = `${end.getFullYear()}${pad2(end.getMonth() + 1)}${pad2(end.getDate())}T${pad2(end.getHours())}${pad2(end.getMinutes())}00`;
+      }
+    }
+    
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Omotenashi English//AdminBooking//JA",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `SUMMARY:${title}`,
+      `DESCRIPTION:${desc.replace(/\n/g, '\\n')}`,
+      `DTSTART:${startStr}`,
+      `DTEND:${endStr}`,
+      `LOCATION:${l.format || 'オンライン (ZOOM)'}`,
+      "STATUS:CONFIRMED",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = window.URL.createObjectURL(blob);
+    link.setAttribute('download', `${l.storeName || '和魂洋才'}_予約.ics`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } catch(e) {
+    console.error("カレンダー登録エラー:", e);
+    alert("カレンダーデータの生成に失敗しました。");
+  }
 }
 
 // アクセスログデータ（ダミーデータを全削除し実ログのみ取得）

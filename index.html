@@ -2715,7 +2715,10 @@ document.getElementById('bookingForm').addEventListener('submit', async function
   const gEnd = formatGoogleDate(endDt);
   const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${gStart}/${gEnd}&details=${encodeURIComponent(description)}&location=${encodeURIComponent(data.format)}`;
 
-  // 2. Appleカレンダー (iCal / .ics) データ生成
+  // 2. Appleカレンダー (iCal / .ics) ワンクリック追加用URL生成
+  const appleCalUrl = `https://wakonyosai.com/?cal_download=1&title=${encodeURIComponent(title)}&start=${gStart}&end=${gEnd}&desc=${encodeURIComponent(description)}&loc=${encodeURIComponent(data.format)}`;
+
+  // 3. Appleカレンダー (iCal / .ics) データ生成
   currentIcsData = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -2742,7 +2745,7 @@ document.getElementById('bookingForm').addEventListener('submit', async function
     return;
   }
 
-  // 3. 管理者宛メール送信（FormSubmit無料サービス経由）
+  // 4. 管理者宛メール送信（FormSubmit無料サービス経由）
   try {
     await fetch("https://formsubmit.co/ajax/tanabata119@mac.com", {
       method: "POST",
@@ -2757,9 +2760,11 @@ document.getElementById('bookingForm').addEventListener('submit', async function
         "お名前": data.name,
         "メールアドレス": data.email,
         "お電話番号": data.phone,
-        "予約日時": `${data.date} ${data.time} 〜 (45分)`,
+        "予約日時": `${data.date} (${data.time} 〜 45分間)`,
         "相談形式": data.format,
-        "ご相談内容": data.message || "なし"
+        "ご相談内容": data.message || "なし",
+        "📅 Mac/iPhoneカレンダーに追加": appleCalUrl,
+        "📅 Googleカレンダーに追加": googleCalUrl
       })
     });
   } catch (err) {
@@ -3083,6 +3088,47 @@ async function handleInlineLeadSubmit(e) {
 }
 
 
+
+// 📅 メールからのカレンダーワンクリック登録ハンドラ (?cal_download=1)
+(function handleCalendarDownloadUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cal_download') === '1') {
+      const title = params.get('title') || '【和魂洋才】無料相談';
+      const start = params.get('start') || '';
+      const end = params.get('end') || '';
+      const desc = params.get('desc') || '';
+      const loc = params.get('loc') || 'オンライン (ZOOM/Google Meet)';
+
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Omotenashi English//Booking//JA",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${desc.replace(/\n/g, '\\n')}`,
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `LOCATION:${loc}`,
+        "STATUS:CONFIRMED",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = window.URL.createObjectURL(blob);
+      link.setAttribute('download', 'wakonyosai_booking.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  } catch(e) {
+    console.warn("Calendar download handler error:", e);
+  }
+})();
 
 // スクロール時のみ下部バーを控えめに表示（ファーストビューの圧迫を防ぐ）
 window.addEventListener('scroll', () => {
