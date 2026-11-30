@@ -317,6 +317,10 @@ HTML_CONTENT = """<!DOCTYPE html>
   </tr>
 </table>
 
+<div style="font-size: 7.4pt; color: #166534; background: #f0fdf4; border: 1px solid #86efac; border-radius: 4px; padding: 4px 8px; margin-top: 6px; margin-bottom: 6px;">
+  <strong>💡 補助金活用のご案内：</strong> 国の「小規模事業者持続化補助金（最大2/3補助）」や各自治体のインバウンド多言語化補助金の対象経費（販路開拓費）としてご申請いただけます。実質負担を大幅に抑えた導入のご相談も承っております。
+</div>
+
 <div style="background: #fafaf9; border: 1px solid #d4af37; border-radius: 6px; padding: 10px 14px; margin-top: 10px; text-align: center;">
   <div style="font-size: 9.8pt; font-weight: 700; color: #78350f; margin-bottom: 3px;">
     【貴店のお品書き（1〜2品）の無料英語ストーリー化を承り中】

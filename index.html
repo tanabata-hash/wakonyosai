@@ -1847,7 +1847,7 @@ footer {
       <p style="color: var(--text-muted); margin-top: 12px; max-width: 760px; margin-left: auto; margin-right: auto; font-size: 0.96rem;">
         <span class="phrase">現場への完全定着を目指す「全部入りスプリント」から、</span>
         <span class="phrase">メニュー英訳のみ・資料作成のみ・英語HP制作といった「必要な部分だけのスポット依頼」まで、</span>
-        <span class="phrase">客単価1万〜2万円規模のレストランから老舗料亭・旅館まで柔軟にご提案いたします。</span>
+        <span class="phrase">客単価8,000円〜2万円規模のカウンター和食・本格鮨・天ぷら・焼鳥割烹から老舗料亭・旅館まで柔軟にご提案いたします。</span>
       </p>
     </div>
 
@@ -1996,6 +1996,22 @@ footer {
           </p>
         </div>
         <a href="#booking" onclick="selectPlan('custom_other')" class="btn-secondary" style="white-space: nowrap; padding: 12px 22px; font-size: 0.9rem;">オーダーメイド相談を予約</a>
+      </div>
+
+      <!-- 補助金活用（実質負担最大2/3軽減）案内バナー -->
+      <div style="margin-top: 24px; background: linear-gradient(135deg, rgba(20, 83, 45, 0.4) 0%, rgba(15, 23, 42, 0.9) 100%); border: 1px solid #22c55e; border-radius: 12px; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+        <div style="max-width: 700px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <span style="background: #15803d; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.05em;">実質負担を最大2/3軽減</span>
+            <span style="color: #4ade80; font-weight: 700; font-size: 1.05rem;" class="mincho">国の「小規模事業者持続化補助金」や自治体のインバウンド支援金を活用可能です</span>
+          </div>
+          <p style="font-size: 0.85rem; color: #cbd5e1; margin: 0; line-height: 1.6;">
+            当サービスの「英語お品書きストーリー制作」や「指差し接客早見表」「英語Webページ制作」は、インバウンド販路開拓・多言語化の対象経費としてご申請いただけます（<strong>補助率 2/3、最大50万〜200万円補助</strong>）。申請方法や事業計画書の記載ポイントについても無料相談時にお気軽にご質問ください。
+          </p>
+        </div>
+        <a href="#booking" onclick="selectPlan('subsidy')" style="padding: 12px 22px; background: rgba(34, 197, 94, 0.18); border: 1px solid #4ade80; color: #4ade80; border-radius: 6px; text-decoration: none; font-size: 0.88rem; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.2);">
+          補助金活用について相談する →
+        </a>
       </div>
     </div>
   </div>
@@ -2390,6 +2406,12 @@ function selectPlan(plan) {
   if (plan === 'sprint') {
     const radio = document.getElementById('planSprint');
     if (radio) radio.checked = true;
+  } else if (plan === 'subsidy') {
+    const radio = document.getElementById('planCustom');
+    if (radio) radio.checked = true;
+    if (msgField) {
+      msgField.value = '【ご相談内容：小規模事業者持続化補助金や自治体支援金を活用した導入のご相談】\n';
+    }
   } else if (plan && plan.startsWith('custom')) {
     const radio = document.getElementById('planCustom');
     if (radio) radio.checked = true;
