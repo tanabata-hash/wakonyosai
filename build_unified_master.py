@@ -1,4 +1,5 @@
 import os
+import re
 import csv
 import subprocess
 import openpyxl
@@ -21,13 +22,14 @@ def classify_tier(price_str):
     return "Tier A：ミドルアッパー専門店（8千円〜2万円）"
 
 
-def get_sample_attachment(no_int, tier):
+def get_sample_attachment(no_int, shop_name, tier):
     """添付すべきサンプルファイル名を返す"""
     if "Tier R" in tier:
-        return "sample_ramen_pop.png（02_営業用サンプル内）"
+        return "sample_ramen_pop.png（ラーメン店向け内）"
+    clean = re.sub(r'[\\/*?:"<>|（）()\s　]+', '_', shop_name).strip('_')
     if no_int <= 21:
-        return f"wakonyosai_sample_{no_int}_*.png（個別作成済）"
-    return "返信後に個別作成／無料ハンドブック案内"
+        return f"wakonyosai_sample_{no_int}_{clean}.png（個別作成済）"
+    return f"wakonyosai_sample_{no_int}_{clean}.png（個別作成済・02フォルダ内）"
 
 
 def get_recommended_offer(tier):
@@ -98,23 +100,27 @@ def make_ramen_dm(shop_name, specialty, pain_phrase=None, is_chuo=False, is_web_
 # =====================================================================
 # 1. 既存74店舗（和食・高級店・ミドルアッパー専門店）の読み込み
 # =====================================================================
+EXCLUDED_WASHOKU_NOS = {7, 14}  # 7: 浅草 天ぷら 天富士（Web/IGなし）, 14: 和食 きんとき（連絡先/IGなし）
 existing_shops = []
 with open(os.path.join(BASE_DIR, "mass_attack_list.csv"), "r", encoding="utf-8-sig") as f:
     reader = csv.DictReader(f)
     for row in reader:
         no_int = int(row["No"])
+        if no_int in EXCLUDED_WASHOKU_NOS:
+            continue
         tier = classify_tier(row["客単価"])
+        shop_name = row["店舗名"].strip()
         existing_shops.append({
             "no": no_int,
             "tier": tier,
-            "name": row["店舗名"].strip(),
+            "name": shop_name,
             "area": row["エリア"].strip(),
             "genre": row["業態"].strip(),
             "price": row["客単価"].strip(),
             "status": row["ステータス"].strip() or "未送信（優先アタック）",
             "route": row["推奨ルート"].strip(),
             "offer": get_recommended_offer(tier),
-            "attachment": get_sample_attachment(no_int, tier),
+            "attachment": get_sample_attachment(no_int, shop_name, tier),
             "ig": row["Instagramアカウント"].strip(),
             "url": row["Webサイト_問い合わせURL"].strip(),
             "phone": row["電話番号"].strip(),
@@ -165,7 +171,7 @@ for idx, (name, area, genre, price, status, ig, url, phone, specialty, route, pa
         "status": status,
         "route": route,
         "offer": get_recommended_offer(tier),
-        "attachment": get_sample_attachment(idx, tier),
+        "attachment": get_sample_attachment(idx, name, tier),
         "ig": ig,
         "url": url,
         "phone": phone,
@@ -211,7 +217,7 @@ for idx, (name, area, genre, price, ig, url, phone, specialty, route, is_web) in
         "status": "未送信（都心ラーメン枠）",
         "route": route,
         "offer": get_recommended_offer(tier),
-        "attachment": get_sample_attachment(idx, tier),
+        "attachment": get_sample_attachment(idx, name, tier),
         "ig": ig,
         "url": url,
         "phone": phone,
@@ -647,7 +653,7 @@ for s in chuo_ramen_shops:
 md_lines.extend([
     "---",
     "",
-    "## 📋 和食・専門店・高級料亭 74店舗（No. 1〜74）",
+    "## 📋 和食・専門店・高級料亭 72店舗（天富士・きんとき除外済／全店個別サンプルPNG完備）",
     ""
 ])
 for s in existing_shops:
@@ -972,7 +978,8 @@ PDF_HTML = f"""<!DOCTYPE html>
       <td><strong>02_営業用サンプル＆無料配布特典</strong></td>
       <td>
         ・<code>無料ハンドブック_最新版/free_handbook_sample.pdf</code>（全3P・アレルギー確認＆補助金入）<br>
-        ・<code>和食店向け_個別サンプルカード（21店舗）/</code>（No.1〜21の店舗別画像）<br>
+        ・<code>和食店向け_個別サンプルカード（全店舗）/</code>（全未送信和食店・どぜう本店含む68店舗PNG完備）<br>
+        ・<code>和食店向け_汎用サンプル（高級店・専門店用）/</code>（高級料亭用・専門店用の汎用2種PNG）<br>
         ・<code>ラーメン店向け_券売機POPサンプル/sample_ramen_pop.png</code>（★A4印刷・DM添付用）
       </td>
     </tr>

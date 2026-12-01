@@ -1,4 +1,4 @@
-# 📘 和魂洋才（WAKONYOSAI）全106店舗 統合DM・営業コピペ台帳【最新版】
+# 📘 和魂洋才（WAKONYOSAI）全104店舗 統合DM・営業コピペ台帳【最新版】
 
 **最終更新**: 2026年12月01日 16:45  
 **進捗**: 累計 **41店舗送信完了**（和食25店舗 ＋ **中央線ラーメン全16店舗 100%完了！**）｜ 対象外5店舗を除外済
@@ -6,13 +6,13 @@
 ---
 
 ## 📊 全体サマリー（2026/12/01 16:45 時点）
-- **総ターゲット店舗数**: **106 店舗**
+- **総ターゲット店舗数**: **104 店舗**
   - 🍜 **★Tier R-優先（中央線沿線ラーメン：荻窪〜立川）**: **16 店舗**（**16/16店舗 100%送信完了！**）
-  - 🥈 **Tier A（ミドルアッパー専門店：8,000円〜2万円）**: **22 店舗**
+  - 🥈 **Tier A（ミドルアッパー専門店：8,000円〜2万円）**: **20 店舗**
   - 🥇 **Tier S（高級料亭・名店：客単価2万円〜）**: **52 店舗**
   - 🏙️ **Tier R-都心（都心有名ラーメン店：銀座・新宿・渋谷等）**: **16 店舗**
 - **累計送信完了**: **41 店舗**
-- **未送信（残りアプローチ対象）**: **65 店舗**
+- **未送信（残りアプローチ対象）**: **63 店舗**
 
 ---
 
@@ -62,7 +62,7 @@
 
 ### ✅ [75] 荻窪中華そば 春木屋 荻窪本店 （荻窪 / 東京醤油中華そば）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,000円〜1,500円 ｜ **ステータス**: `送信済（2026/12/01 Webフォーム）`
-- **推奨ルート**: **Webフォーム / Instagram DM** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / Instagram DM** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@harukiya_ogikubo](https://www.instagram.com/harukiya_ogikubo/) ｜ **Web**: [https://www.haruki-ya.co.jp/](https://www.haruki-ya.co.jp/) ｜ **TEL**: `03-3391-4868`
 - **看板料理**: 昭和創業・極上ラード蓋と自家製ちぢれ麺の伝統中華そば
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -92,7 +92,7 @@ https://wakonyosai.com
 
 ### ✅ [76] 味噌っ子 ふっく （荻窪 / 濃厚味噌ラーメン）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,000円〜1,400円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@hook_misokko_ogikubo](https://www.instagram.com/hook_misokko_ogikubo/) ｜ **Web**: [https://www.instagram.com/hook_misokko_ogikubo/](https://www.instagram.com/hook_misokko_ogikubo/) ｜ **TEL**: `-`
 - **看板料理**: 炒めもやしと濃厚豚骨味噌スープ・極太麺（百名店）
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -122,7 +122,7 @@ https://wakonyosai.com
 
 ### ✅ [77] 麺尊 RAGE（めんそん れいじ） （西荻窪 / 軍鶏そば・まぜそば）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,100円〜1,600円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@menson.rage](https://www.instagram.com/menson.rage/) ｜ **Web**: [https://www.instagram.com/menson.rage/](https://www.instagram.com/menson.rage/) ｜ **TEL**: `03-6913-5845`
 - **看板料理**: ミシュランビブグルマン・軍鶏そば＆特製まぜそば
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -152,7 +152,7 @@ https://wakonyosai.com
 
 ### ✅ [78] つけ麺 えん寺 吉祥寺総本店 （吉祥寺 / 濃厚ベジポタつけ麺）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,000円〜1,500円 ｜ **ステータス**: `送信済（2026/12/01 DM/問合せ）`
-- **推奨ルート**: **DM / 店頭来店（南口1分）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **DM / 店頭来店（南口1分）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: - ｜ **Web**: [https://tabelog.com/tokyo/A1320/A132001/13103468/](https://tabelog.com/tokyo/A1320/A132001/13103468/) ｜ **TEL**: `-`
 - **看板料理**: 元祖ベジポタ濃厚スープ＆選べる3種の極太麺（胚芽麺等）
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -182,7 +182,7 @@ https://wakonyosai.com
 
 ### ✅ [79] 洞くつ家（どうくつや） （吉祥寺 / 家系ラーメン）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 950円〜1,400円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@dokutsuya_2003](https://www.instagram.com/dokutsuya_2003/) ｜ **Web**: [https://www.instagram.com/dokutsuya_2003/](https://www.instagram.com/dokutsuya_2003/) ｜ **TEL**: `0422-46-9121`
 - **看板料理**: 吉祥寺随一の行列家系・濃厚豚骨醤油ラーメン
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -212,7 +212,7 @@ https://wakonyosai.com
 
 ### ✅ [80] ホープ軒本舗 吉祥寺店 （吉祥寺 / 東京豚骨背脂醤油）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 900円〜1,300円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@hopekenhonpo](https://www.instagram.com/hopekenhonpo/) ｜ **Web**: [https://www.hopeken-honpo.jp/](https://www.hopeken-honpo.jp/) ｜ **TEL**: `0422-20-0530`
 - **看板料理**: 昭和13年ルーツ・東京背脂豚骨醤油＆特製スパイス唐華
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -242,7 +242,7 @@ https://wakonyosai.com
 
 ### ✅ [81] 麺屋 さくら井 （三鷹 / 淡麗醤油・煮干そば）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,100円〜1,800円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@menya_sakurai](https://www.instagram.com/menya_sakurai/) ｜ **Web**: [https://www.instagram.com/menya_sakurai/](https://www.instagram.com/menya_sakurai/) ｜ **TEL**: `-`
 - **看板料理**: 三鷹屈指の大行列・大山鶏と魚介の特製醤油らぁ麺（百名店）
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -272,7 +272,7 @@ https://wakonyosai.com
 
 ### ✅ [82] 鶏こく中華 すず喜（夜：すず鬼） （三鷹 / 鶏こく中華 / スタミナ系）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,000円〜1,400円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@suzukisutaman](https://www.instagram.com/suzukisutaman/) ｜ **Web**: [https://www.instagram.com/suzukisutaman/](https://www.instagram.com/suzukisutaman/) ｜ **TEL**: `-`
 - **看板料理**: 昼は極上「鶏こく中華」、夜は行列「スタミナ満点すず鬼」
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -302,7 +302,7 @@ https://wakonyosai.com
 
 ### ✅ [83] 珍々亭（ちんちんてい） （武蔵境 / 元祖油そば（発祥店））
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 850円〜1,200円 ｜ **ステータス**: `送信済（2026/12/01 Webフォーム）`
-- **推奨ルート**: **Webフォーム / 店頭来店** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / 店頭来店** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: X公式中心 ｜ **Web**: [https://chinchintei.thebase.in/](https://chinchintei.thebase.in/) ｜ **TEL**: `0422-51-2041`
 - **看板料理**: 1954年創業「油そば発祥の超老舗」・お酢とラー油で混ぜる逸品
 - **【Webフォーム件名】**: `【外国人客の油そば食べ方ガイド】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -332,7 +332,7 @@ https://wakonyosai.com
 
 ### ✅ [84] 東京味噌らーめん 鶉（うずら） （武蔵境 / 無化調味噌ラーメン）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,000円〜1,500円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@tokyomisora_menuzura](https://www.instagram.com/tokyomisora_menuzura/) ｜ **Web**: [https://www.instagram.com/tokyomisora_menuzura/](https://www.instagram.com/tokyomisora_menuzura/) ｜ **TEL**: `-`
 - **看板料理**: 数種のブレンド味噌無化調スープ＆自家製手揉み平打ち麺（百名店）
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -362,7 +362,7 @@ https://wakonyosai.com
 
 ### ✅ [85] くじら食堂 nonowa東小金井店 （東小金井 / 手揉み自家製麺・油そば）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,000円〜1,500円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@ks01_54](https://www.instagram.com/ks01_54/) ｜ **Web**: [https://www.instagram.com/ks01_54/](https://www.instagram.com/ks01_54/) ｜ **TEL**: `042-316-4700`
 - **看板料理**: 注文後手揉み自家製麺の極上醤油＆油そば（百名店）
 - **【Webフォーム件名】**: `【外国人客の油そば食べ方ガイド】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -392,7 +392,7 @@ https://wakonyosai.com
 
 ### ✅ [86] 一平ソバ（いっぺいそば） （武蔵小金井 / 武蔵野油そば）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 850円〜1,200円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@ippeisoba_koganei](https://www.instagram.com/ippeisoba_koganei/) ｜ **Web**: [https://www.instagram.com/ippeisoba_koganei/](https://www.instagram.com/ippeisoba_koganei/) ｜ **TEL**: `0422-88-8888`
 - **看板料理**: 武蔵野ご当地名物「油そば」と秘伝タレ・お酢＆ラー油の味変
 - **【Webフォーム件名】**: `【外国人客の油そば食べ方ガイド】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -422,7 +422,7 @@ https://wakonyosai.com
 
 ### ✅ [87] 中華そば ムタヒロ 1号店 （国分寺 / 煮干そば・鶏そば）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 950円〜1,400円 ｜ **ステータス**: `送信済（2026/12/01 Webフォーム）`
-- **推奨ルート**: **Webフォーム / Instagram DM** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / Instagram DM** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@mutahiro_group](https://www.instagram.com/mutahiro_group/) ｜ **Web**: [https://mutahiro.com/](https://mutahiro.com/) ｜ **TEL**: `042-328-4339`
 - **看板料理**: 背脂煮干の「ワハハ煮干そば」と名物親父・活気ある名店
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -452,7 +452,7 @@ https://wakonyosai.com
 
 ### ✅ [88] らーめん愉悦処 鏡花（きょうか）立川本店 （立川 / 和モダン極上醤油・塩）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,300円〜2,000円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@kyouka_tachikawa](https://www.instagram.com/kyouka_tachikawa/) ｜ **Web**: [https://www.instagram.com/kyouka_tachikawa/](https://www.instagram.com/kyouka_tachikawa/) ｜ **TEL**: `042-525-3371`
 - **看板料理**: 立川を代表する和モダン空間・極醤油＆極塩らーめん（百名店常連）
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -482,7 +482,7 @@ https://wakonyosai.com
 
 ### ✅ [89] 麺処 井の庄 立川店（たま館） （立川 / 濃厚魚介豚骨・辛辛魚）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,050円〜1,500円 ｜ **ステータス**: `送信済（2026/12/01 IG-DM）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@inosho_karakara](https://www.instagram.com/inosho_karakara/) ｜ **Web**: [https://www.instagram.com/inosho_karakara/](https://www.instagram.com/inosho_karakara/) ｜ **TEL**: `042-527-6266`
 - **看板料理**: 激辛＆濃厚魚介豚骨「辛辛魚」らーめん・つけ麺
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -512,7 +512,7 @@ https://wakonyosai.com
 
 ### ✅ [90] 楽観（らっかん）立川店 （立川 / オリーブオイル淡麗系）
 - **ティア**: `★Tier R-優先：中央線沿線ラーメン（対面・DM即動）` ｜ **客単価**: 1,000円〜1,500円 ｜ **ステータス**: `送信済（2026/12/01 Webフォーム）`
-- **推奨ルート**: **Webフォーム / Instagram DM** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / Instagram DM** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@rakkanjpn](https://www.instagram.com/rakkanjpn/) ｜ **Web**: [https://rakkaninc.com/](https://rakkaninc.com/) ｜ **TEL**: `042-521-5366`
 - **看板料理**: 100%ピュアオリーブオイル香る「琥珀（醤油）」「パール（塩）」
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -542,11 +542,11 @@ https://wakonyosai.com
 
 ---
 
-## 📋 和食・専門店・高級料亭 74店舗（No. 1〜74）
+## 📋 和食・専門店・高級料亭 72店舗（天富士・きんとき除外済／全店個別サンプルPNG完備）
 
 ### ✅ [1] 鮨 からく （銀座 / 鮨）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1.5万円〜2万円 ｜ **ステータス**: `送信済（2026/11/16 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_1_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_1_鮨_からく.png（個別作成済）`
 - **SNS**: [@ginza_karaku](https://www.instagram.com/ginza_karaku/) ｜ **Web**: [https://ginza-karaku.com/](https://ginza-karaku.com/) ｜ **TEL**: `03-3571-2250`
 - **看板料理**: 鯛の昆布締め・煮穴子（ワインペアリング）
 - **【コピペ用メッセージ本文】**:
@@ -576,7 +576,7 @@ https://wakonyosai.com
 
 ### ✅ [2] 銀座 志ま田 （銀座 / 割烹）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1万円〜1.5万円 ｜ **ステータス**: `送信済（2026/11/16 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_2_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_2_銀座_志ま田.png（個別作成済）`
 - **SNS**: [@ginza_shimada](https://www.instagram.com/ginza_shimada/) ｜ **Web**: [https://tabelog.com/tokyo/A1301/A130101/13136262/](https://tabelog.com/tokyo/A1301/A130101/13136262/) ｜ **TEL**: `03-3572-8833`
 - **看板料理**: 名物からすみ蕎麦・季節の八寸
 - **【コピペ用メッセージ本文】**:
@@ -606,7 +606,7 @@ https://wakonyosai.com
 
 ### ✅ [3] 銀座 バードランド （銀座 / 焼鳥）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.2万円〜1.5万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Webフォーム** ｜ **添付**: `wakonyosai_sample_3_*.png（個別作成済）`
+- **推奨ルート**: **Webフォーム** ｜ **添付**: `wakonyosai_sample_3_銀座_バードランド.png（個別作成済）`
 - **SNS**: - ｜ **Web**: [http://ginza-birdland.sakura.ne.jp/](http://ginza-birdland.sakura.ne.jp/) ｜ **TEL**: `03-5250-1081`
 - **看板料理**: 奥久慈軍鶏のわさび焼き・レバーパテ
 - **【Webフォーム件名】**: `【貴店の「奥久慈軍鶏のわさび焼き・レバーパテ」の英語解説サンプルを作成しました】銀座の高級店導入事例のご案内`
@@ -649,7 +649,7 @@ Web: https://wakonyosai.com
 
 ### ✅ [4] 銀座 伴助 （銀座 / 干物割烹）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 8000円〜1.2万円 ｜ **ステータス**: `送信済（2026/11/16 IG-DM）`
-- **推奨ルート**: **Instagram DM / 電話** ｜ **添付**: `wakonyosai_sample_4_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM / 電話** ｜ **添付**: `wakonyosai_sample_4_銀座_伴助.png（個別作成済）`
 - **SNS**: [@ginza_bansuke](https://www.instagram.com/ginza_bansuke/) ｜ **Web**: [https://ginza-bansuke.tokyo](https://ginza-bansuke.tokyo) ｜ **TEL**: `03-6264-4746`
 - **看板料理**: 特大縞ほっけ炭火焼き・銀たら西京焼き
 - **【コピペ用メッセージ本文】**:
@@ -679,7 +679,7 @@ https://wakonyosai.com
 
 ### ✅ [5] 赤坂 鳥幸 （赤坂 / 焼鳥）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1万円〜1.4万円 ｜ **ステータス**: `送信済（2026/11/16 IG-DM）`
-- **推奨ルート**: **電話 / Instagram DM** ｜ **添付**: `wakonyosai_sample_5_*.png（個別作成済）`
+- **推奨ルート**: **電話 / Instagram DM** ｜ **添付**: `wakonyosai_sample_5_赤坂_鳥幸.png（個別作成済）`
 - **SNS**: [@akasakatoriko](https://www.instagram.com/akasakatoriko/) ｜ **Web**: [http://www.tokyo-rf.com/](http://www.tokyo-rf.com/) ｜ **TEL**: `03-6268-9487`
 - **看板料理**: 八ヶ岳鳥幸地鶏の抱き身・特製生つくね
 - **【コピペ用メッセージ本文】**:
@@ -709,7 +709,7 @@ https://wakonyosai.com
 
 ### ✅ [6] 麻布十番 尾崎幸隆 （麻布十番 / 肉・魚割烹）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1.5万円〜2万円 ｜ **ステータス**: `送信済（2026/11/16 IG-DM）`
-- **推奨ルート**: **電話 / Instagram DM** ｜ **添付**: `wakonyosai_sample_6_*.png（個別作成済）`
+- **推奨ルート**: **電話 / Instagram DM** ｜ **添付**: `wakonyosai_sample_6_麻布十番_尾崎幸隆.png（個別作成済）`
 - **SNS**: [@ozakiyukitaka](https://www.instagram.com/ozakiyukitaka/) ｜ **Web**: [https://kenzoestate.jp/restaurant/ozakiyukitaka/](https://kenzoestate.jp/restaurant/ozakiyukitaka/) ｜ **TEL**: `03-5413-4129`
 - **看板料理**: 幻の尾崎牛炭火焼き・本鮪食べ比べ
 - **【コピペ用メッセージ本文】**:
@@ -737,29 +737,9 @@ https://wakonyosai.com
 もし全メニューの英訳や接客シートにご興味がございましたら、本DMへお気軽にスタンプや一言ご返信ください！
 ```
 
-### 👉 [7] 浅草 天ぷら 天富士 （浅草 / 天ぷら）
-- **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1万円〜1.5万円 ｜ **ステータス**: `未送信（IG未開設・Web推奨）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_7_*.png（個別作成済）`
-- **SNS**: - ｜ **Web**: [https://tabelog.com/tokyo/A1311/A131102/13016892/](https://tabelog.com/tokyo/A1311/A131102/13016892/) ｜ **TEL**: `03-3841-4700`
-- **看板料理**: 活車海老の天ぷら・穴子の一本揚げ
-- **【Webフォーム件名】**: `【英語解説プレゼント】浅草 天ぷら 天富士様専用 看板料理の英語ストーリーのご案内`
-- **【コピペ用メッセージ本文】**:
-```text
-はじめまして！和魂洋才（Wakonyosai）の七夕と申します。
-いつも素晴らしいお料理の発信を拝見しております。
-
-現在、都内・関西の高級和食店様向けに、外国人ゲストの満足度と注文単価を高める「看板料理の英語ストーリー解説＆5秒接客カンペ」の作成・支援を行っております。
-
-貴店の【活車海老の天ぷら・穴子の一本揚げ】の素晴らしい仕込みとこだわりを拝見し、外国人のお客様の心を掴む英語表現に変換した【専用の英語解説カード画像】を勝手ながら作成いたしました。
-
-もしよろしければ、このDMに画像でお送りしてもよろしいでしょうか？（完全無料です）
-
-現場のスタッフ様の外国人接客や、英語メニューのブラッシュアップに少しでもお役立ていただければ幸いです！
-```
-
 ### ✅ [8] 浅草 すし栄 （浅草 / 鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.2万円〜1.6万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_8_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_8_浅草_すし栄.png（個別作成済）`
 - **SNS**: [@asakusasushiei](https://www.instagram.com/asakusasushiei/) ｜ **Web**: [http://sushiei.jp/](http://sushiei.jp/) ｜ **TEL**: `03-3841-5619`
 - **看板料理**: こはだの酢締め・煮蛤
 - **【コピペ用メッセージ本文】**:
@@ -789,7 +769,7 @@ https://wakonyosai.com
 
 ### ✅ [9] 浅草 駒形 前川 （浅草 / 鰻・割烹）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1万円〜1.5万円 ｜ **ステータス**: `送信済（2026/11/29 Webフォーム）`
-- **推奨ルート**: **Webフォーム / Instagram DM** ｜ **添付**: `wakonyosai_sample_9_*.png（個別作成済）`
+- **推奨ルート**: **Webフォーム / Instagram DM** ｜ **添付**: `wakonyosai_sample_9_浅草_駒形_前川.png（個別作成済）`
 - **SNS**: [@komagata_maekawa](https://www.instagram.com/komagata_maekawa/) ｜ **Web**: [https://komagata-maekawa.com/](https://komagata-maekawa.com/) ｜ **TEL**: `03-3841-6314`
 - **看板料理**: 坂東太郎うな重・白焼き
 - **【Webフォーム件名】**: `【貴店の「坂東太郎うな重・白焼き」の英語解説サンプルを作成しました】銀座の高級店導入事例のご案内`
@@ -832,7 +812,7 @@ Web: https://wakonyosai.com
 
 ### ✅ [10] 神楽坂 前田 （神楽坂 / 加賀料理・割烹）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.2万円〜1.8万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM / 電話** ｜ **添付**: `wakonyosai_sample_10_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM / 電話** ｜ **添付**: `wakonyosai_sample_10_神楽坂_前田.png（個別作成済）`
 - **SNS**: [@kagurazaka_maeda](https://www.instagram.com/kagurazaka_maeda/) ｜ **Web**: [https://www.kaguramaeda.com/](https://www.kaguramaeda.com/) ｜ **TEL**: `03-6457-5020`
 - **看板料理**: 合鴨の治部煮・のどぐろ塩焼き
 - **【コピペ用メッセージ本文】**:
@@ -862,7 +842,7 @@ https://wakonyosai.com
 
 ### ✅ [11] 鮨ひろうみ （吉祥寺 / 鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.3万円〜1.8万円 ｜ **ステータス**: `送信済（2026/11/16 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_11_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_11_鮨ひろうみ.png（個別作成済）`
 - **SNS**: [@sushi_hiroumi](https://www.instagram.com/sushi_hiroumi/) ｜ **Web**: [https://www.sushi-hiroumi.com/](https://www.sushi-hiroumi.com/) ｜ **TEL**: `0422-27-1714`
 - **看板料理**: 煮アワビ濃厚肝ソース・中トロ赤酢握り
 - **【コピペ用メッセージ本文】**:
@@ -892,7 +872,7 @@ https://wakonyosai.com
 
 ### ✅ [12] 吉祥寺 鮨 天ぷら いわい （吉祥寺 / 鮨・天ぷら）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.2万円〜1.5万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_12_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_12_吉祥寺_鮨_天ぷら_いわい.png（個別作成済）`
 - **SNS**: [@kichijoji_iwai](https://www.instagram.com/kichijoji_iwai/) ｜ **Web**: [https://tabelog.com/tokyo/A1320/A132001/13251944/](https://tabelog.com/tokyo/A1320/A132001/13251944/) ｜ **TEL**: `0422-29-3733`
 - **看板料理**: 車海老天ぷら・雲丹食べ比べ握り
 - **【コピペ用メッセージ本文】**:
@@ -922,7 +902,7 @@ https://wakonyosai.com
 
 ### ✅ [13] 吉祥寺 鮨 栞庵 やましろ （吉祥寺 / 鮨）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1万円〜1.5万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_13_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_13_吉祥寺_鮨_栞庵_やましろ.png（個別作成済）`
 - **SNS**: [@yamashiro_kichijoji](https://www.instagram.com/yamashiro_kichijoji/) ｜ **Web**: [https://tabelog.com/tokyo/A1320/A132001/13255959/](https://tabelog.com/tokyo/A1320/A132001/13255959/) ｜ **TEL**: `0422-27-6628`
 - **看板料理**: 赤シャリ江戸前握り・季節の小鉢
 - **【コピペ用メッセージ本文】**:
@@ -950,29 +930,9 @@ https://wakonyosai.com
 もし全メニューの英訳や接客シートにご興味がございましたら、本DMへお気軽にスタンプや一言ご返信ください！
 ```
 
-### 👉 [14] 和食 きんとき （三鷹 / 日本料理・懐石）
-- **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1万円〜1.2万円 ｜ **ステータス**: `未送信（IG未開設・Web推奨）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_14_*.png（個別作成済）`
-- **SNS**: [@washoku_kintoki](https://www.instagram.com/washoku_kintoki/) ｜ **Web**: [https://tabelog.com/tokyo/A1320/A132002/13180424/](https://tabelog.com/tokyo/A1320/A132002/13180424/) ｜ **TEL**: `0422-54-5580`
-- **看板料理**: 一番出汁のお椀・旬魚お造り盛り合わせ
-- **【Webフォーム件名】**: `【英語解説プレゼント】和食 きんとき様専用 看板料理の英語ストーリーのご案内`
-- **【コピペ用メッセージ本文】**:
-```text
-はじめまして！和魂洋才（Wakonyosai）の七夕と申します。
-いつも素晴らしいお料理の発信を拝見しております。
-
-現在、都内・関西の高級和食店様向けに、外国人ゲストの満足度と注文単価を高める「看板料理の英語ストーリー解説＆5秒接客カンペ」の作成・支援を行っております。
-
-貴店の【一番出汁のお椀・旬魚お造り盛り合わせ】の素晴らしい仕込みとこだわりを拝見し、外国人のお客様の心を掴む英語表現に変換した【専用の英語解説カード画像】を勝手ながら作成いたしました。
-
-もしよろしければ、このDMに画像でお送りしてもよろしいでしょうか？（完全無料です）
-
-現場のスタッフ様の外国人接客や、英語メニューのブラッシュアップに少しでもお役立ていただければ幸いです！
-```
-
 ### ✅ [15] 割烹 黒ねこ （吉祥寺 / 割烹）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.2万円〜1.8万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_15_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_15_割烹_黒ねこ.png（個別作成済）`
 - **SNS**: [@kappo_kuroneko](https://www.instagram.com/kappo_kuroneko/) ｜ **Web**: [https://tabelog.com/tokyo/A1320/A132001/13247481/](https://tabelog.com/tokyo/A1320/A132001/13247481/) ｜ **TEL**: `0422-27-2488`
 - **看板料理**: 季節魚のお造り・和牛と旬野菜の炊き合わせ
 - **【コピペ用メッセージ本文】**:
@@ -1002,7 +962,7 @@ https://wakonyosai.com
 
 ### ✅ [16] 吉祥寺 三うら （吉祥寺 / 肉・和食割烹）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 8000円〜1.2万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_16_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_16_吉祥寺_三うら.png（個別作成済）`
 - **SNS**: [@kichijoji.miura](https://www.instagram.com/kichijoji.miura/) ｜ **Web**: [https://www.kichijoji-miura.jp/top.html](https://www.kichijoji-miura.jp/top.html) ｜ **TEL**: `0422-24-8858`
 - **看板料理**: 伊万里牛ステーキ・季節の土鍋炊き込みご飯
 - **【コピペ用メッセージ本文】**:
@@ -1032,7 +992,7 @@ https://wakonyosai.com
 
 ### ✅ [17] 天ぷら むらやま （吉祥寺 / 天ぷら）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1万円〜1.4万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_17_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_17_天ぷら_むらやま.png（個別作成済）`
 - **SNS**: [@tempura_murayama](https://www.instagram.com/tempura_murayama/) ｜ **Web**: [https://tempura-murayama.com/](https://tempura-murayama.com/) ｜ **TEL**: `0422-27-1478`
 - **看板料理**: 活車海老の天ぷら・旬野菜の揚げたて
 - **【コピペ用メッセージ本文】**:
@@ -1062,7 +1022,7 @@ https://wakonyosai.com
 
 ### ✅ [18] 天ぷら わかやま 吉祥寺店 （吉祥寺 / 天ぷら）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 8000円〜1.2万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_18_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_18_天ぷら_わかやま_吉祥寺店.png（個別作成済）`
 - **SNS**: [@wakayama_kichijoji](https://www.instagram.com/wakayama_kichijoji/) ｜ **Web**: [http://www.s-wakayama.com/](http://www.s-wakayama.com/) ｜ **TEL**: `0422-20-0233`
 - **看板料理**: 天ぷら懐石・穴子の一本揚げ
 - **【コピペ用メッセージ本文】**:
@@ -1092,7 +1052,7 @@ https://wakonyosai.com
 
 ### ✅ [19] 焼鳥 貴輝 -kiki- （吉祥寺 / 焼鳥）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 8000円〜1.2万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_19_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_19_焼鳥_貴輝_-kiki-.png（個別作成済）`
 - **SNS**: [@yakitori_kiki](https://www.instagram.com/yakitori_kiki/) ｜ **Web**: [https://tabelog.com/tokyo/A1320/A132001/13253896/](https://tabelog.com/tokyo/A1320/A132001/13253896/) ｜ **TEL**: `0422-27-1988`
 - **看板料理**: 紀州備長炭地鶏串・特製つくね卵黄添え
 - **【コピペ用メッセージ本文】**:
@@ -1122,7 +1082,7 @@ https://wakonyosai.com
 
 ### ✅ [20] 焼鳥割烹しょうちゃん 吉祥寺別邸 （吉祥寺 / 鶏割烹）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 8000円〜1.2万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_20_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_20_焼鳥割烹しょうちゃん_吉祥寺別邸.png（個別作成済）`
 - **SNS**: [@shochan_kichijoji](https://www.instagram.com/shochan_kichijoji/) ｜ **Web**: [https://tabelog.com/tokyo/A1320/A132001/13248698/](https://tabelog.com/tokyo/A1320/A132001/13248698/) ｜ **TEL**: `0422-27-6644`
 - **看板料理**: 鶏のたたき・炭火串焼きコース
 - **【コピペ用メッセージ本文】**:
@@ -1152,7 +1112,7 @@ https://wakonyosai.com
 
 ### ✅ [21] 天ぷら わかやま 立川本店 （立川 / 天ぷら）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 8000円〜1.2万円 ｜ **ステータス**: `送信済（2026/11/17 IG-DM）`
-- **推奨ルート**: **Instagram DM / Webフォーム** ｜ **添付**: `wakonyosai_sample_21_*.png（個別作成済）`
+- **推奨ルート**: **Instagram DM / Webフォーム** ｜ **添付**: `wakonyosai_sample_21_天ぷら_わかやま_立川本店.png（個別作成済）`
 - **SNS**: - ｜ **Web**: [https://www.s-wakayama.com/](https://www.s-wakayama.com/) ｜ **TEL**: `042-525-8668`
 - **看板料理**: 天草産 才巻き海老・雲丹の磯巻き・極上ブレンド油の天ぷら懐石
 - **【コピペ用メッセージ本文】**:
@@ -1182,7 +1142,7 @@ https://wakonyosai.com
 
 ### 👉 [22] 浅草 駒形 どぜう 本店 （浅草 / 江戸料理・どじょう）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 8,000円〜15,000円 ｜ **ステータス**: `未対応`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_22_浅草_駒形_どぜう_本店.png（個別作成済・02フォルダ内）`
 - **SNS**: [@komakatadozeu_1801](https://www.instagram.com/komakatadozeu_1801/) ｜ **Web**: [https://www.dozeu.com/](https://www.dozeu.com/) ｜ **TEL**: `03-3842-4001`
 - **看板料理**: 創業220年を超える江戸の伝統「どぜう鍋」
 - **【Webフォーム件名】**: `【英語解説プレゼント】浅草 駒形 どぜう 本店様専用 看板料理の英語ストーリーのご案内`
@@ -1202,7 +1162,7 @@ https://wakonyosai.com
 
 ### ✅ [23] 浅草 浅草今半 国際通り本店 （浅草 / すき焼き・牛鍋）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.5万円〜2.5万円 ｜ **ステータス**: `送信済（2026/11/29 Webフォーム）`
-- **推奨ルート**: **Webフォーム / 電話** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Webフォーム / 電話** ｜ **添付**: `wakonyosai_sample_23_浅草_浅草今半_国際通り本店.png（個別作成済・02フォルダ内）`
 - **SNS**: [@asakusaimahan](https://www.instagram.com/asakusaimahan/) ｜ **Web**: [https://www.asakusaimahan.co.jp/](https://www.asakusaimahan.co.jp/) ｜ **TEL**: `03-3841-1114`
 - **看板料理**: 極上黒毛和牛すき焼き・秘伝の割り下
 - **【Webフォーム件名】**: `【無料進呈】浅草 浅草今半 国際通り本店様専用：外国人客向け「極上黒毛和牛すき焼き・秘伝の割り下」英語接客早見表のご案内`
@@ -1233,7 +1193,7 @@ https://wakonyosai.com
 
 ### 👉 [24] 浅草 てんぷら大黒家 本店 （浅草 / 天ぷら）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 8千円〜1.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_24_浅草_てんぷら大黒家_本店.png（個別作成済・02フォルダ内）`
 - **SNS**: #浅草大黒家 ｜ **Web**: [http://www.tempura.co.jp/](http://www.tempura.co.jp/) ｜ **TEL**: `03-3844-1111`
 - **看板料理**: 胡麻油香る特製天丼・車海老天ぷら
 - **【Webフォーム件名】**: `【英語解説プレゼント】浅草 てんぷら大黒家 本店様専用 看板料理の英語ストーリーのご案内`
@@ -1253,7 +1213,7 @@ https://wakonyosai.com
 
 ### 👉 [25] 浅草 紀文寿司 （浅草 / 江戸前鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.2万円〜1.8万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_25_浅草_紀文寿司.png（個別作成済・02フォルダ内）`
 - **SNS**: #紀文寿司 ｜ **Web**: [https://tabelog.com/tokyo/A1311/A131102/13003662/](https://tabelog.com/tokyo/A1311/A131102/13003662/) ｜ **TEL**: `03-3841-0984`
 - **看板料理**: 創業明治の江戸前握り・小鰭と穴子
 - **【Webフォーム件名】**: `【英語解説プレゼント】浅草 紀文寿司様専用 看板料理の英語ストーリーのご案内`
@@ -1273,7 +1233,7 @@ https://wakonyosai.com
 
 ### ✅ [26] 浅草 浅草むぎとろ 本店 （浅草 / 懐石・とろろ）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1万円〜2万円 ｜ **ステータス**: `送信済（2026/11/29 Webフォーム）`
-- **推奨ルート**: **Webフォーム / 電話** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Webフォーム / 電話** ｜ **添付**: `wakonyosai_sample_26_浅草_浅草むぎとろ_本店.png（個別作成済・02フォルダ内）`
 - **SNS**: [@asakusa_mugitoro](https://www.instagram.com/asakusa_mugitoro/) ｜ **Web**: [https://www.mugitoro.co.jp/honten/](https://www.mugitoro.co.jp/honten/) ｜ **TEL**: `03-3842-1066`
 - **看板料理**: 伝統のとろろ懐石・出汁香る麦とろ
 - **【Webフォーム件名】**: `【無料進呈】浅草 浅草むぎとろ 本店様専用：外国人客向け「伝統のとろろ懐石・出汁香る麦とろ」英語接客早見表のご案内`
@@ -1304,7 +1264,7 @@ https://wakonyosai.com
 
 ### 👉 [27] 上野 伊豆栄 本店 （上野 / 鰻・割烹）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.2万円〜2万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_27_上野_伊豆栄_本店.png（個別作成済・02フォルダ内）`
 - **SNS**: #伊豆栄 ｜ **Web**: [https://izuei.co.jp/](https://izuei.co.jp/) ｜ **TEL**: `03-3831-0954`
 - **看板料理**: 三河一色産鰻の蒲焼・重箱仕立て
 - **【Webフォーム件名】**: `【英語解説プレゼント】上野 伊豆栄 本店様専用 看板料理の英語ストーリーのご案内`
@@ -1324,7 +1284,7 @@ https://wakonyosai.com
 
 ### 👉 [28] 上野 韻松亭 （上野 / 豆富・会席）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1万円〜1.8万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_28_上野_韻松亭.png（個別作成済・02フォルダ内）`
 - **SNS**: [@inshotei](https://www.instagram.com/inshotei/) ｜ **Web**: [https://www.innsyoutei.jp/](https://www.innsyoutei.jp/) ｜ **TEL**: `03-3821-8126`
 - **看板料理**: 上野公園の杜で味わう豆菜料理・湯葉
 - **【Webフォーム件名】**: `【英語解説プレゼント】上野 韻松亭様専用 看板料理の英語ストーリーのご案内`
@@ -1344,7 +1304,7 @@ https://wakonyosai.com
 
 ### ✅ [29] 浅草 米久本店 （浅草 / 牛鍋）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 8千円〜1.5万円 ｜ **ステータス**: `送信済（2026/11/29 Webフォーム）`
-- **推奨ルート**: **電話（仕込み時間 14:00〜16:30）** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **電話（仕込み時間 14:00〜16:30）** ｜ **添付**: `wakonyosai_sample_29_浅草_米久本店.png（個別作成済・02フォルダ内）`
 - **SNS**: - ｜ **Web**: [https://asakusa-hisagodori.com/shop/yonekyu/](https://asakusa-hisagodori.com/shop/yonekyu/) ｜ **TEL**: `03-3841-6416`
 - **看板料理**: 近江牛の伝統牛鍋・太鼓で迎える江戸情緒
 - **【Webフォーム件名】**: `【無料進呈】浅草 米久本店様専用：外国人客向け「近江牛の伝統牛鍋・太鼓で迎える江戸情緒」英語接客早見表のご案内`
@@ -1375,7 +1335,7 @@ https://wakonyosai.com
 
 ### 👉 [30] 西麻布 鮨 真 （西麻布 / 江戸前鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2.5万円〜3.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_30_西麻布_鮨_真.png（個別作成済・02フォルダ内）`
 - **SNS**: #西麻布鮨真 ｜ **Web**: [http://sushi-shin.com/](http://sushi-shin.com/) ｜ **TEL**: `03-5485-0031`
 - **看板料理**: 赤酢のシャリと豊洲極上白身の熟成握り
 - **【Webフォーム件名】**: `【英語解説プレゼント】西麻布 鮨 真様専用 看板料理の英語ストーリーのご案内`
@@ -1395,7 +1355,7 @@ https://wakonyosai.com
 
 ### 👉 [31] 西麻布 き久ち （西麻布 / 日本料理・割烹）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 25,000円〜35,000円 ｜ **ステータス**: `未対応`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_31_西麻布_き久ち.png（個別作成済・02フォルダ内）`
 - **SNS**: #西麻布き久ち ｜ **Web**: [https://tabelog.com/tokyo/A1307/A130701/13001879/](https://tabelog.com/tokyo/A1307/A130701/13001879/) ｜ **TEL**: `03-5485-8022`
 - **看板料理**: 厳選された旬の鮮魚と繊細な出汁の椀物
 - **【Webフォーム件名】**: `【英語解説プレゼント】西麻布 き久ち様専用 看板料理の英語ストーリーのご案内`
@@ -1415,7 +1375,7 @@ https://wakonyosai.com
 
 ### ✅ [32] 麻布十番 麻布幸村 （麻布十番 / 日本料理・割烹）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 40,000円〜60,000円 ｜ **ステータス**: `送信済（2026/11/29 メール）`
-- **推奨ルート**: **電話（仕込み時間 14:00〜16:30）** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **電話（仕込み時間 14:00〜16:30）** ｜ **添付**: `wakonyosai_sample_32_麻布十番_麻布幸村.png（個別作成済・02フォルダ内）`
 - **SNS**: - ｜ **Web**: [https://tabelog.com/tokyo/A1307/A130702/13005316/](https://tabelog.com/tokyo/A1307/A130702/13005316/) ｜ **TEL**: `03-5772-6131`
 - **看板料理**: 花山椒鍋や四季折々の極上割烹コース
 - **【Webフォーム件名】**: `【無料進呈】麻布十番 尾崎幸隆 離れ様専用：外国人客向け「幻の尾崎牛炭火焼き・マグロ食べ比べ」英語接客早見表のご案内`
@@ -1446,7 +1406,7 @@ https://wakonyosai.com
 
 ### 👉 [33] 麻布十番 酉囃子（とりばやし） （麻布十番 / 焼鳥割烹）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 15,000円〜20,000円 ｜ **ステータス**: `未対応`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_33_麻布十番_酉囃子_とりばやし.png（個別作成済・02フォルダ内）`
 - **SNS**: [@tori.bayashi](https://www.instagram.com/tori.bayashi/) ｜ **Web**: [https://www.instagram.com/tori.bayashi/](https://www.instagram.com/tori.bayashi/) ｜ **TEL**: `03-6441-3814`
 - **看板料理**: 紀州備長炭で焼き上げる希少部位のコース
 - **【Webフォーム件名】**: `【英語解説プレゼント】麻布十番 酉囃子（とりばやし）様専用 看板料理の英語ストーリーのご案内`
@@ -1466,7 +1426,7 @@ https://wakonyosai.com
 
 ### 👉 [34] 六本木 鮨 さいとう （六本木 / 江戸前鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 3万円〜4万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_34_六本木_鮨_さいとう.png（個別作成済・02フォルダ内）`
 - **SNS**: #鮨さいとう ｜ **Web**: [https://tabelog.com/tokyo/A1307/A130701/13015251/](https://tabelog.com/tokyo/A1307/A130701/13015251/) ｜ **TEL**: `03-3589-4412`
 - **看板料理**: 究極の温度管理シャリと極上本鮪握り
 - **【Webフォーム件名】**: `【英語解説プレゼント】六本木 鮨 さいとう様専用 看板料理の英語ストーリーのご案内`
@@ -1486,7 +1446,7 @@ https://wakonyosai.com
 
 ### 👉 [35] 南麻布 やきとり嶋家 （六本木 / 焼鳥）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.2万円〜1.8万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_35_南麻布_やきとり嶋家.png（個別作成済・02フォルダ内）`
 - **SNS**: [@yakitorishimaya](https://www.instagram.com/yakitorishimaya/) ｜ **Web**: [http://www.shimaya315.com/](http://www.shimaya315.com/) ｜ **TEL**: `03-6459-4004`
 - **看板料理**: 比内地鶏抱き身・厳選日本酒ペアリング
 - **【Webフォーム件名】**: `【英語解説プレゼント】南麻布 やきとり嶋家様専用 看板料理の英語ストーリーのご案内`
@@ -1506,7 +1466,7 @@ https://wakonyosai.com
 
 ### ✅ [36] 赤坂 菊乃井 （赤坂 / 京懐石）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 3万円〜5万円 ｜ **ステータス**: `送信済（2026/11/29 メール）`
-- **推奨ルート**: **公式メール（akasaka@kikunoi.co.jp） / 電話** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **公式メール（akasaka@kikunoi.co.jp） / 電話** ｜ **添付**: `wakonyosai_sample_36_赤坂_菊乃井.png（個別作成済・02フォルダ内）`
 - **SNS**: [@kikunoi_official](https://www.instagram.com/kikunoi_official/) ｜ **Web**: [https://kikunoi.jp/](https://kikunoi.jp/) ｜ **TEL**: `03-3568-6055`
 - **看板料理**: ミシュラン二つ星の正統派京懐石・八寸
 - **【Webフォーム件名】**: `【無料進呈】赤坂 菊乃井様専用：外国人客向け「ミシュラン二つ星の正統派京懐石・八寸」英語接客早見表のご案内`
@@ -1537,7 +1497,7 @@ https://wakonyosai.com
 
 ### ✅ [37] 赤坂 浅田 （赤坂 / 加賀料理・会席）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2.5万円〜4万円 ｜ **ステータス**: `送信済（2026/11/29 Webフォーム）`
-- **推奨ルート**: **Webフォーム / 電話** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Webフォーム / 電話** ｜ **添付**: `wakonyosai_sample_37_赤坂_浅田.png（個別作成済・02フォルダ内）`
 - **SNS**: [@akasaka_asada](https://www.instagram.com/akasaka_asada/) ｜ **Web**: [https://www.asada-ya.co.jp/akasaka/](https://www.asada-ya.co.jp/akasaka/) ｜ **TEL**: `03-3585-6606`
 - **看板料理**: 伝統の加賀治部煮・金沢港直送鮮魚
 - **【Webフォーム件名】**: `【無料進呈】赤坂 浅田様専用：外国人客向け「伝統の加賀治部煮・金沢港直送鮮魚」英語接客早見表のご案内`
@@ -1568,7 +1528,7 @@ https://wakonyosai.com
 
 ### 👉 [38] 赤坂 すき焼き 吉法師 （赤坂 / すき焼き）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.8万円〜2.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_38_赤坂_すき焼き_吉法師.png（個別作成済・02フォルダ内）`
 - **SNS**: [@asai.sukiyaki](https://www.instagram.com/asai.sukiyaki/) ｜ **Web**: [https://tabelog.com/tokyo/A1308/A130801/13217983/](https://tabelog.com/tokyo/A1308/A130801/13217983/) ｜ **TEL**: `03-6441-3729`
 - **看板料理**: 厳選A5黒毛和牛サーロインすき焼き
 - **【Webフォーム件名】**: `【英語解説プレゼント】赤坂 すき焼き 吉法師様専用 看板料理の英語ストーリーのご案内`
@@ -1588,7 +1548,7 @@ https://wakonyosai.com
 
 ### 👉 [39] 西麻布 拓 （西麻布 / 江戸前鮨・ワイン）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2.5万円〜3.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_39_西麻布_拓.png（個別作成済・02フォルダ内）`
 - **SNS**: #西麻布拓 ｜ **Web**: [https://tabelog.com/tokyo/A1307/A130701/13019808/](https://tabelog.com/tokyo/A1307/A130701/13019808/) ｜ **TEL**: `03-5774-4372`
 - **看板料理**: ソムリエ常駐の握りとブルゴーニュペアリング
 - **【Webフォーム件名】**: `【英語解説プレゼント】西麻布 拓様専用 看板料理の英語ストーリーのご案内`
@@ -1608,7 +1568,7 @@ https://wakonyosai.com
 
 ### 👉 [40] 麻布十番 割烹 喜作 （麻布十番 / 季節割烹）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.5万円〜2.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_40_麻布十番_割烹_喜作.png（個別作成済・02フォルダ内）`
 - **SNS**: #割烹喜作 ｜ **Web**: [http://www.kappou-kisaku.com/](http://www.kappou-kisaku.com/) ｜ **TEL**: `03-5419-7332`
 - **看板料理**: 旬の走りを楽しむお椀・炭火焼き鮮魚
 - **【Webフォーム件名】**: `【英語解説プレゼント】麻布十番 割烹 喜作様専用 看板料理の英語ストーリーのご案内`
@@ -1628,7 +1588,7 @@ https://wakonyosai.com
 
 ### 👉 [41] 六本木 天ぷら 味覚 （六本木 / 天ぷら）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.5万円〜2.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_41_六本木_天ぷら_味覚.png（個別作成済・02フォルダ内）`
 - **SNS**: #てんぷら味覚 ｜ **Web**: [https://tempura-mikaku.gorp.jp/](https://tempura-mikaku.gorp.jp/) ｜ **TEL**: `03-3404-1800`
 - **看板料理**: 車海老頭揚げ・活穴子の揚げたて天ぷら
 - **【Webフォーム件名】**: `【英語解説プレゼント】六本木 天ぷら 味覚様専用 看板料理の英語ストーリーのご案内`
@@ -1648,7 +1608,7 @@ https://wakonyosai.com
 
 ### 👉 [42] 銀座 小十 （銀座 / 日本料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 3.5万円〜5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_42_銀座_小十.png（個別作成済・02フォルダ内）`
 - **SNS**: #銀座小十 ｜ **Web**: [http://www.kojyu.jp/](http://www.kojyu.jp/) ｜ **TEL**: `03-6215-9544`
 - **看板料理**: ミシュラン星獲得の名店・極上一番出汁と炭火焼
 - **【Webフォーム件名】**: `【英語解説プレゼント】銀座 小十様専用 看板料理の英語ストーリーのご案内`
@@ -1668,7 +1628,7 @@ https://wakonyosai.com
 
 ### 👉 [43] 銀座 鮨 よしたけ （銀座 / 江戸前鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 3.5万円〜5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_43_銀座_鮨_よしたけ.png（個別作成済・02フォルダ内）`
 - **SNS**: #鮨よしたけ ｜ **Web**: [https://sushi-yoshitake.com/](https://sushi-yoshitake.com/) ｜ **TEL**: `03-6253-7331`
 - **看板料理**: 赤酢シャリと鮑の肝ソース和え
 - **【Webフォーム件名】**: `【英語解説プレゼント】銀座 鮨 よしたけ様専用 看板料理の英語ストーリーのご案内`
@@ -1688,7 +1648,7 @@ https://wakonyosai.com
 
 ### 👉 [44] 銀座 天ぷら 近藤 （銀座 / 天ぷら）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2万円〜3万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_44_銀座_天ぷら_近藤.png（個別作成済・02フォルダ内）`
 - **SNS**: #てんぷら近藤 ｜ **Web**: [https://tempura-kondo.com/](https://tempura-kondo.com/) ｜ **TEL**: `03-5568-0923`
 - **看板料理**: 人参の千切り天ぷら・旬野菜と江戸前魚介
 - **【Webフォーム件名】**: `【英語解説プレゼント】銀座 天ぷら 近藤様専用 看板料理の英語ストーリーのご案内`
@@ -1708,7 +1668,7 @@ https://wakonyosai.com
 
 ### 👉 [45] 銀座 うち山 （銀座 / 懐石・日本料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2万円〜3万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_45_銀座_うち山.png（個別作成済・02フォルダ内）`
 - **SNS**: [@ginza_uchiyama](https://www.instagram.com/ginza_uchiyama/) ｜ **Web**: [http://ginza-uchiyama.co.jp/](http://ginza-uchiyama.co.jp/) ｜ **TEL**: `03-3541-6720`
 - **看板料理**: 名物焼き胡麻豆腐・極上の鯛茶漬け
 - **【Webフォーム件名】**: `【英語解説プレゼント】銀座 うち山様専用 看板料理の英語ストーリーのご案内`
@@ -1728,7 +1688,7 @@ https://wakonyosai.com
 
 ### 👉 [46] 銀座 鮨 あらい （銀座 / 江戸前鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 3万円〜4.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_46_銀座_鮨_あらい.png（個別作成済・02フォルダ内）`
 - **SNS**: [@sushi_arai_official](https://www.instagram.com/sushi_arai_official/) ｜ **Web**: [https://sushi-arai.com/](https://sushi-arai.com/) ｜ **TEL**: `03-6264-5855`
 - **看板料理**: 選び抜かれた本鮪の握りと丁寧な仕込み
 - **【Webフォーム件名】**: `【英語解説プレゼント】銀座 鮨 あらい様専用 看板料理の英語ストーリーのご案内`
@@ -1748,7 +1708,7 @@ https://wakonyosai.com
 
 ### 👉 [47] 銀座 ざくろ 銀座店 （銀座 / すき焼き・しゃぶしゃぶ）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.5万円〜2.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_47_銀座_ざくろ_銀座店.png（個別作成済・02フォルダ内）`
 - **SNS**: [@zakuro_ginza](https://www.instagram.com/zakuro_ginza/) ｜ **Web**: [https://www.zakuro.co.jp/](https://www.zakuro.co.jp/) ｜ **TEL**: `03-3535-4421`
 - **看板料理**: 厳選黒毛和牛しゃぶしゃぶ・秘伝胡麻ダレ
 - **【Webフォーム件名】**: `【英語解説プレゼント】銀座 ざくろ 銀座店様専用 看板料理の英語ストーリーのご案内`
@@ -1768,7 +1728,7 @@ https://wakonyosai.com
 
 ### 👉 [48] 日本橋 蛇の市本店 （日本橋 / 江戸前鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.5万円〜2.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_48_日本橋_蛇の市本店.png（個別作成済・02フォルダ内）`
 - **SNS**: [@janoichi_honten](https://www.instagram.com/janoichi_honten/) ｜ **Web**: [https://www.jyanoichi.tokyo/](https://www.jyanoichi.tokyo/) ｜ **TEL**: `03-3241-3566`
 - **看板料理**: 志賀直哉命名の伝統赤酢握り・穴子
 - **【Webフォーム件名】**: `【英語解説プレゼント】日本橋 蛇の市本店様専用 看板料理の英語ストーリーのご案内`
@@ -1788,7 +1748,7 @@ https://wakonyosai.com
 
 ### 👉 [49] 元赤坂 懐石 辻留 （日本橋 / 茶懐石）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 3.5万円〜5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_49_元赤坂_懐石_辻留.png（個別作成済・02フォルダ内）`
 - **SNS**: [@tsujitome_nihonbashi](https://www.instagram.com/tsujitome_nihonbashi/) ｜ **Web**: [http://www.tsujitome.com/](http://www.tsujitome.com/) ｜ **TEL**: `03-3403-3984`
 - **看板料理**: 裏千家茶道御用達・季節の茶懐石コース
 - **【Webフォーム件名】**: `【英語解説プレゼント】元赤坂 懐石 辻留様専用 看板料理の英語ストーリーのご案内`
@@ -1808,7 +1768,7 @@ https://wakonyosai.com
 
 ### 👉 [50] 銀座 くらはし（新橋） （新橋 / 割烹料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2万円〜3万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_50_銀座_くらはし_新橋.png（個別作成済・02フォルダ内）`
 - **SNS**: [@kurayoshi_shinbashi](https://www.instagram.com/kurayoshi_shinbashi/) ｜ **Web**: [https://r.gnavi.co.jp/g992100/](https://r.gnavi.co.jp/g992100/) ｜ **TEL**: `03-6263-9910`
 - **看板料理**: 旬の鮮魚お造り・丹波黒豆と季節椀
 - **【Webフォーム件名】**: `【英語解説プレゼント】銀座 くらはし（新橋）様専用 看板料理の英語ストーリーのご案内`
@@ -1828,7 +1788,7 @@ https://wakonyosai.com
 
 ### 👉 [51] 銀座 炭火焼鳥 かしわ （銀座 / 焼鳥）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1万円〜1.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_51_銀座_炭火焼鳥_かしわ.png（個別作成済・02フォルダ内）`
 - **SNS**: [@kashiwa_ginza](https://www.instagram.com/kashiwa_ginza/) ｜ **Web**: [https://ginzakashiwa.com/](https://ginzakashiwa.com/) ｜ **TEL**: `03-6264-3288`
 - **看板料理**: 比内地鶏の極上つくね・紀州備長炭焼
 - **【Webフォーム件名】**: `【英語解説プレゼント】銀座 炭火焼鳥 かしわ様専用 看板料理の英語ストーリーのご案内`
@@ -1848,7 +1808,7 @@ https://wakonyosai.com
 
 ### 👉 [52] 神楽坂 虎白 （神楽坂 / 日本料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 4万円〜6万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_52_神楽坂_虎白.png（個別作成済・02フォルダ内）`
 - **SNS**: [@kohaku_kagurazaka](https://www.instagram.com/kohaku_kagurazaka/) ｜ **Web**: [https://kagurazaka-kohaku.jp/](https://kagurazaka-kohaku.jp/) ｜ **TEL**: `03-5225-0807`
 - **看板料理**: ミシュラン三つ星・トリュフやキャビア香る和食
 - **【Webフォーム件名】**: `【英語解説プレゼント】神楽坂 虎白様専用 看板料理の英語ストーリーのご案内`
@@ -1868,7 +1828,7 @@ https://wakonyosai.com
 
 ### 👉 [53] 神楽坂 鮨 心（こころ） （神楽坂 / 江戸前鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2万円〜3万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_53_神楽坂_鮨_心_こころ.png（個別作成済・02フォルダ内）`
 - **SNS**: [@sushi_shin_kagurazaka](https://www.instagram.com/sushi_shin_kagurazaka/) ｜ **Web**: [http://www.sushikokoro.jp/](http://www.sushikokoro.jp/) ｜ **TEL**: `03-5579-8417`
 - **看板料理**: 丁寧な江戸前仕事のコハダ・煮蛤・雲丹
 - **【Webフォーム件名】**: `【英語解説プレゼント】神楽坂 鮨 心（こころ）様専用 看板料理の英語ストーリーのご案内`
@@ -1888,7 +1848,7 @@ https://wakonyosai.com
 
 ### 👉 [54] 銀座 蓮 三四七（旧 神楽坂 蓮） （銀座 / 日本料理・割烹）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 30,000円〜45,000円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_54_銀座_蓮_三四七_旧_神楽坂_蓮.png（個別作成済・02フォルダ内）`
 - **SNS**: [@shirokane_ren](https://www.instagram.com/shirokane_ren/) ｜ **Web**: [https://tabelog.com/tokyo/A1301/A130101/13247076/](https://tabelog.com/tokyo/A1301/A130101/13247076/) ｜ **TEL**: `03-6265-0177`
 - **看板料理**: 旬の厳選素材を活かしたミシュラン星付き懐石
 - **【Webフォーム件名】**: `【英語解説プレゼント】銀座 蓮 三四七（旧 神楽坂 蓮）様専用 看板料理の英語ストーリーのご案内`
@@ -1908,7 +1868,7 @@ https://wakonyosai.com
 
 ### 👉 [55] 目黒 鳥しき （目黒 / 焼鳥）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1.5万円〜2万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_55_目黒_鳥しき.png（個別作成済・02フォルダ内）`
 - **SNS**: [@torishiki_ichimon](https://www.instagram.com/torishiki_ichimon/) ｜ **Web**: [https://torishiki-ichimon.jp/](https://torishiki-ichimon.jp/) ｜ **TEL**: `03-3440-7656`
 - **看板料理**: 日本最高峰の近火の強火・伊達鶏の炭火串
 - **【Webフォーム件名】**: `【英語解説プレゼント】目黒 鳥しき様専用 看板料理の英語ストーリーのご案内`
@@ -1928,7 +1888,7 @@ https://wakonyosai.com
 
 ### 👉 [56] 中目黒 料理屋かめ田（旧 いふう） （中目黒 / 日本料理・和ビストロ）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 15,000円〜25,000円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_56_中目黒_料理屋かめ田_旧_いふう.png（個別作成済・02フォルダ内）`
 - **SNS**: [@nakameguro_ifuu](https://www.instagram.com/nakameguro_ifuu/) ｜ **Web**: [https://kameda.tokyo/](https://kameda.tokyo/) ｜ **TEL**: `080-6287-2817`
 - **看板料理**: 名物 炭火焼きと季節の土鍋ご飯コース
 - **【Webフォーム件名】**: `【英語解説プレゼント】中目黒 料理屋かめ田（旧 いふう）様専用 看板料理の英語ストーリーのご案内`
@@ -1948,7 +1908,7 @@ https://wakonyosai.com
 
 ### 👉 [57] 神楽坂 石かわ （神楽坂 / 日本料理・懐石）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 35,000円〜50,000円 ｜ **ステータス**: `未対応`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_57_神楽坂_石かわ.png（個別作成済・02フォルダ内）`
 - **SNS**: - ｜ **Web**: [https://kagurazaka-ishikawa.com/](https://kagurazaka-ishikawa.com/) ｜ **TEL**: `03-5225-0807`
 - **看板料理**: 日本の四季を五感で味わう至高の懐石コース
 - **【Webフォーム件名】**: `【英語解説プレゼント】神楽坂 石かわ様専用 看板料理の英語ストーリーのご案内`
@@ -1968,7 +1928,7 @@ https://wakonyosai.com
 
 ### 👉 [58] 京都 祇園 さゝ木 （京都・祇園 / 割烹・日本料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 3.5万円〜5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_58_京都_祇園_さゝ木.png（個別作成済・02フォルダ内）`
 - **SNS**: [@gion_sasaki_official](https://www.instagram.com/gion_sasaki_official/) ｜ **Web**: [http://gionsasaki.com/](http://gionsasaki.com/) ｜ **TEL**: `075-551-5000`
 - **看板料理**: ミシュラン三つ星・劇場型カウンター懐石
 - **【Webフォーム件名】**: `【英語解説プレゼント】京都 祇園 さゝ木様専用 看板料理の英語ストーリーのご案内`
@@ -1988,7 +1948,7 @@ https://wakonyosai.com
 
 ### 👉 [59] 京都 菊乃井 本店 （京都・東山 / 京懐石）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 3.5万円〜5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_59_京都_菊乃井_本店.png（個別作成済・02フォルダ内）`
 - **SNS**: [@kikunoi_official](https://www.instagram.com/kikunoi_official/) ｜ **Web**: [https://kikunoi.jp/](https://kikunoi.jp/) ｜ **TEL**: `075-561-0015`
 - **看板料理**: ミシュラン三つ星・伝統の美を極めた京懐石
 - **【Webフォーム件名】**: `【英語解説プレゼント】京都 菊乃井 本店様専用 看板料理の英語ストーリーのご案内`
@@ -2008,7 +1968,7 @@ https://wakonyosai.com
 
 ### 👉 [60] 京都 南禅寺 瓢亭 （京都・左京区 / 懐石・朝がゆ）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 3万円〜5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_60_京都_南禅寺_瓢亭.png（個別作成済・02フォルダ内）`
 - **SNS**: [@hyotei_kyoto](https://www.instagram.com/hyotei_kyoto/) ｜ **Web**: [http://hyotei.co.jp/](http://hyotei.co.jp/) ｜ **TEL**: `075-771-4116`
 - **看板料理**: 創業400年の名物瓢亭玉子・極上朝がゆ
 - **【Webフォーム件名】**: `【英語解説プレゼント】京都 南禅寺 瓢亭様専用 看板料理の英語ストーリーのご案内`
@@ -2028,7 +1988,7 @@ https://wakonyosai.com
 
 ### 👉 [61] 京都 祇園 末友 （京都・祇園 / 京懐石）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2.5万円〜3.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_61_京都_祇園_末友.png（個別作成済・02フォルダ内）`
 - **SNS**: [@gion_suetomo](https://www.instagram.com/gion_suetomo/) ｜ **Web**: [https://gionsuetomo.kyoto/](https://gionsuetomo.kyoto/) ｜ **TEL**: `075-496-8799`
 - **看板料理**: 八坂神社の水で引く一番出汁・季節の八寸
 - **【Webフォーム件名】**: `【英語解説プレゼント】京都 祇園 末友様専用 看板料理の英語ストーリーのご案内`
@@ -2048,7 +2008,7 @@ https://wakonyosai.com
 
 ### 👉 [62] 京都 侘家古暦堂 祇園本店 （京都・祇園 / 焼鳥・鶏懐石）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1万円〜1.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_62_京都_侘家古暦堂_祇園本店.png（個別作成済・02フォルダ内）`
 - **SNS**: [@wabiya_gion](https://www.instagram.com/wabiya_gion/) ｜ **Web**: [https://wabiya.com/](https://wabiya.com/) ｜ **TEL**: `075-532-3355`
 - **看板料理**: 丹波黒鶏の炭火串・名物石焼親子丼
 - **【Webフォーム件名】**: `【英語解説プレゼント】京都 侘家古暦堂 祇園本店様専用 看板料理の英語ストーリーのご案内`
@@ -2068,7 +2028,7 @@ https://wakonyosai.com
 
 ### 👉 [63] 京都 祇園 天ぷら 八坂圓堂 （京都・祇園 / 天ぷら会席）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 1.8万円〜3万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_63_京都_祇園_天ぷら_八坂圓堂.png（個別作成済・02フォルダ内）`
 - **SNS**: [@gion_endo](https://www.instagram.com/gion_endo/) ｜ **Web**: [https://www.gion-endo.com/](https://www.gion-endo.com/) ｜ **TEL**: `075-551-1488`
 - **看板料理**: 名物トウモロコシ天ぷら・京野菜と瀬戸内魚介
 - **【Webフォーム件名】**: `【英語解説プレゼント】京都 祇園 天ぷら 八坂圓堂様専用 看板料理の英語ストーリーのご案内`
@@ -2088,7 +2048,7 @@ https://wakonyosai.com
 
 ### 👉 [64] 京都 嵐山 吉兆 （京都・嵐山 / 日本料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 4万円〜6万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_64_京都_嵐山_吉兆.png（個別作成済・02フォルダ内）`
 - **SNS**: [@kyoto_kitcho](https://www.instagram.com/kyoto_kitcho/) ｜ **Web**: [https://kyoto-kitcho.com/restaurant/arashiyama/](https://kyoto-kitcho.com/restaurant/arashiyama/) ｜ **TEL**: `075-881-1101`
 - **看板料理**: 世界に誇る嵐山の最高峰日本料理・器と旬
 - **【Webフォーム件名】**: `【英語解説プレゼント】京都 嵐山 吉兆様専用 看板料理の英語ストーリーのご案内`
@@ -2108,7 +2068,7 @@ https://wakonyosai.com
 
 ### 👉 [65] 京都 緒方 （京都・下京区 / 日本料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 4万円〜6万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_65_京都_緒方.png（個別作成済・02フォルダ内）`
 - **SNS**: [@ogata_kyoto](https://www.instagram.com/ogata_kyoto/) ｜ **Web**: [https://tabelog.com/kyoto/A2601/A260201/26011197/](https://tabelog.com/kyoto/A2601/A260201/26011197/) ｜ **TEL**: `075-344-8000`
 - **看板料理**: 間人蟹・旬の素材の力を極限まで引き出す割烹
 - **【Webフォーム件名】**: `【英語解説プレゼント】京都 緒方様専用 看板料理の英語ストーリーのご案内`
@@ -2128,7 +2088,7 @@ https://wakonyosai.com
 
 ### 👉 [66] 京都 祇園 にしかわ （京都・祇園 / 会席料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2.5万円〜3.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_66_京都_祇園_にしかわ.png（個別作成済・02フォルダ内）`
 - **SNS**: [@gion_nishikawa](https://www.instagram.com/gion_nishikawa/) ｜ **Web**: [https://gion-nishikawa.co.jp/](https://gion-nishikawa.co.jp/) ｜ **TEL**: `075-525-1776`
 - **看板料理**: 坪庭を望む数寄屋造り・鯖寿司と季節椀
 - **【Webフォーム件名】**: `【英語解説プレゼント】京都 祇園 にしかわ様専用 看板料理の英語ストーリーのご案内`
@@ -2148,7 +2108,7 @@ https://wakonyosai.com
 
 ### 👉 [67] 京都 鮨 まつもと （京都・祇園 / 江戸前鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2万円〜3万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_67_京都_鮨_まつもと.png（個別作成済・02フォルダ内）`
 - **SNS**: [@sushi_matsumoto_gion](https://www.instagram.com/sushi_matsumoto_gion/) ｜ **Web**: [https://tabelog.com/kyoto/A2601/A260301/26002649/](https://tabelog.com/kyoto/A2601/A260301/26002649/) ｜ **TEL**: `075-531-2031`
 - **看板料理**: 新橋しみづ直伝の赤酢握り・明石の天然白身
 - **【Webフォーム件名】**: `【英語解説プレゼント】京都 鮨 まつもと様専用 看板料理の英語ストーリーのご案内`
@@ -2168,7 +2128,7 @@ https://wakonyosai.com
 
 ### 👉 [68] 北新地 弧柳 （大阪・北新地 / 日本料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2.5万円〜3.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_68_北新地_弧柳.png（個別作成済・02フォルダ内）`
 - **SNS**: [@koryu_kitashinchi](https://www.instagram.com/koryu_kitashinchi/) ｜ **Web**: [https://www.koryu.net/](https://www.koryu.net/) ｜ **TEL**: `06-7509-3956`
 - **看板料理**: 浪速割烹の精神を受け継ぐ魚・野菜の共演
 - **【Webフォーム件名】**: `【英語解説プレゼント】北新地 弧柳様専用 看板料理の英語ストーリーのご案内`
@@ -2188,7 +2148,7 @@ https://wakonyosai.com
 
 ### 👉 [69] 北新地 寿し処 黒杉 （大阪・北新地 / 江戸前鮨）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2.5万円〜3.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_69_北新地_寿し処_黒杉.png（個別作成済・02フォルダ内）`
 - **SNS**: [@kurosugi_kitashinchi](https://www.instagram.com/kurosugi_kitashinchi/) ｜ **Web**: [https://sushi-kurosugi.com/](https://sushi-kurosugi.com/) ｜ **TEL**: `06-6342-0919`
 - **看板料理**: ミシュラン星獲得・丁寧な仕込みの江戸前握り
 - **【Webフォーム件名】**: `【英語解説プレゼント】北新地 寿し処 黒杉様専用 看板料理の英語ストーリーのご案内`
@@ -2208,7 +2168,7 @@ https://wakonyosai.com
 
 ### 👉 [70] 大阪 本湖月 （大阪・中央区 / 日本料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 3.5万円〜5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_70_大阪_本湖月.png（個別作成済・02フォルダ内）`
 - **SNS**: [@honkogetsu_osaka](https://www.instagram.com/honkogetsu_osaka/) ｜ **Web**: [https://kb6h500.gorp.jp/](https://kb6h500.gorp.jp/) ｜ **TEL**: `06-6211-0201`
 - **看板料理**: 日本屈指の伝統美・器と旬が織りなす極上会席
 - **【Webフォーム件名】**: `【英語解説プレゼント】大阪 本湖月様専用 看板料理の英語ストーリーのご案内`
@@ -2228,7 +2188,7 @@ https://wakonyosai.com
 
 ### 👉 [71] 北新地 野口太郎 （北新地 / 割烹・日本料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 25,000円〜35,000円 ｜ **ステータス**: `未対応`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_71_北新地_野口太郎.png（個別作成済・02フォルダ内）`
 - **SNS**: [@noguchitaro_official](https://www.instagram.com/noguchitaro_official/) ｜ **Web**: [https://noguchitaro.com/](https://noguchitaro.com/) ｜ **TEL**: `06-6343-6330`
 - **看板料理**: 独創的な発想で織りなす極上割烹コース
 - **【Webフォーム件名】**: `【英語解説プレゼント】北新地 野口太郎様専用 看板料理の英語ストーリーのご案内`
@@ -2248,7 +2208,7 @@ https://wakonyosai.com
 
 ### 👉 [72] 心斎橋 桝田 （大阪・心斎橋 / 会席料理）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2万円〜3万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_72_心斎橋_桝田.png（個別作成済・02フォルダ内）`
 - **SNS**: [@masuda_shinsaibashi](https://www.instagram.com/masuda_shinsaibashi/) ｜ **Web**: [https://tabelog.com/osaka/A2701/A270201/27000305/](https://tabelog.com/osaka/A2701/A270201/27000305/) ｜ **TEL**: `06-6251-5077`
 - **看板料理**: 四季折々の浪速割烹・遊び心溢れる八寸
 - **【Webフォーム件名】**: `【英語解説プレゼント】心斎橋 桝田様専用 看板料理の英語ストーリーのご案内`
@@ -2268,7 +2228,7 @@ https://wakonyosai.com
 
 ### 👉 [73] 北新地 焼鳥 市松 （大阪・北新地 / 焼鳥）
 - **ティア**: `Tier A：ミドルアッパー専門店（8千円〜2万円）` ｜ **客単価**: 1.5万円〜2万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_73_北新地_焼鳥_市松.png（個別作成済・02フォルダ内）`
 - **SNS**: [@yakitori_ichimatsu](https://www.instagram.com/yakitori_ichimatsu/) ｜ **Web**: [http://yakitori-ichimatsu.com/](http://yakitori-ichimatsu.com/) ｜ **TEL**: `06-6346-0112`
 - **看板料理**: 比内地鶏をコースで堪能するミシュラン焼鳥
 - **【Webフォーム件名】**: `【英語解説プレゼント】北新地 焼鳥 市松様専用 看板料理の英語ストーリーのご案内`
@@ -2288,7 +2248,7 @@ https://wakonyosai.com
 
 ### 👉 [74] 北新地 味神田川（神田川グループ） （大阪・北新地 / 日本料理・割烹）
 - **ティア**: `Tier S：高級料亭・名店（2万円〜）` ｜ **客単価**: 2.5万円〜3.5万円 ｜ **ステータス**: `未送信（優先アタック）`
-- **推奨ルート**: **Instagram DM** ｜ **添付**: `返信後に個別作成／無料ハンドブック案内`
+- **推奨ルート**: **Instagram DM** ｜ **添付**: `wakonyosai_sample_74_北新地_味神田川_神田川グループ.png（個別作成済・02フォルダ内）`
 - **SNS**: [@kandagawa_honten](https://www.instagram.com/kandagawa_honten/) ｜ **Web**: [https://kanndagawa.com/](https://kanndagawa.com/) ｜ **TEL**: `06-6345-4682`
 - **看板料理**: 伝統の関西割烹・季節の鍋とお造り
 - **【Webフォーム件名】**: `【英語解説プレゼント】北新地 味神田川（神田川グループ）様専用 看板料理の英語ストーリーのご案内`
@@ -2312,7 +2272,7 @@ https://wakonyosai.com
 
 ### 🍜 [91] 銀座 八五（はちごう） （銀座 / 清湯中華そば）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,200円〜2,000円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@ginza_hachigou](https://www.instagram.com/ginza_hachigou/) ｜ **Web**: [https://katsumoto-japan.com/ginza_hachigou.html](https://katsumoto-japan.com/ginza_hachigou.html) ｜ **TEL**: `-`
 - **看板料理**: タレを使わない黄金のコンソメ風中華そば（ミシュラン掲載）
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2341,7 +2301,7 @@ https://wakonyosai.com
 
 ### 🍜 [92] 銀座 むぎとオリーブ 銀座本店 （銀座 / 蛤・鶏SOBA）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,200円〜1,800円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@mugiolive](https://www.instagram.com/mugiolive/) ｜ **Web**: [https://www.instagram.com/mugiolive/](https://www.instagram.com/mugiolive/) ｜ **TEL**: `-`
 - **看板料理**: 三重県桑名産ハマグリと大山鶏のトリプルSOBA
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2370,7 +2330,7 @@ https://wakonyosai.com
 
 ### 🍜 [93] 銀座 篝（かがり）本店 （銀座 / 鶏白湯SOBA）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,300円〜2,000円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Webフォーム / 店頭案内** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / 店頭案内** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: - ｜ **Web**: [https://kagari.thebase.in/](https://kagari.thebase.in/) ｜ **TEL**: `-`
 - **看板料理**: 濃厚クリーミーな極上鶏白湯SOBAと季節野菜
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2399,7 +2359,7 @@ https://wakonyosai.com
 
 ### 🍜 [94] つじ田 銀座店 （銀座 / 濃厚つけ麺）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,100円〜1,600円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@tsujita_japan](https://www.instagram.com/tsujita_japan/) ｜ **Web**: [https://tsukemen-tsujita.com/](https://tsukemen-tsujita.com/) ｜ **TEL**: `-`
 - **看板料理**: 濃厚豚骨魚介つけ麺（すだち・黒七味の3段階味変）
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2428,7 +2388,7 @@ https://wakonyosai.com
 
 ### 🍜 [95] 麺 みつヰ（田原町・浅草） （浅草 / 手もみ中華そば）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,100円〜1,600円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@men.mitsuwi](https://www.instagram.com/men.mitsuwi/) ｜ **Web**: [https://www.instagram.com/men.mitsuwi/](https://www.instagram.com/men.mitsuwi/) ｜ **TEL**: `-`
 - **看板料理**: 自家製手もみ多加水麺と芳醇な醤油スープ
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2457,7 +2417,7 @@ https://wakonyosai.com
 
 ### 🍜 [96] 浅草 よろゐ屋 （浅草 / 和風醤油ラーメン）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,000円〜1,500円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Webフォーム / 公式サイト** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / 公式サイト** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: - ｜ **Web**: [https://www.yoroiya.jp/](https://www.yoroiya.jp/) ｜ **TEL**: `03-3845-4618`
 - **看板料理**: 柚子香る和風出汁の老舗醤油ラーメンと双子味玉
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2486,7 +2446,7 @@ https://wakonyosai.com
 
 ### 🍜 [97] らーめん 鴨to葱 上野御徒町本店 （上野 / 鴨だしラーメン）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,100円〜1,700円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@ramen_kamo_to_negi](https://www.instagram.com/ramen_kamo_to_negi/) ｜ **Web**: [https://www.instagram.com/ramen_kamo_to_negi/](https://www.instagram.com/ramen_kamo_to_negi/) ｜ **TEL**: `-`
 - **看板料理**: 鴨と葱と水のみで炊き上げた極上鴨コンフィ麺
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2515,7 +2475,7 @@ https://wakonyosai.com
 
 ### 🍜 [98] 麺屋 海神（かいじん）新宿本店 （新宿 / あら炊き塩ラーメン）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,000円〜1,500円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Webフォーム / 公式サイト** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / 公式サイト** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: - ｜ **Web**: [https://menya-kaijin.tokyo/](https://menya-kaijin.tokyo/) ｜ **TEL**: `03-3356-5658`
 - **看板料理**: 日替わり鮮魚のあら炊き透き通る極上塩スープ
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2544,7 +2504,7 @@ https://wakonyosai.com
 
 ### 🍜 [99] らぁ麺 はやし田 新宿本店 （新宿 / 鴨・地鶏醤油ラーメン）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,000円〜1,500円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Webフォーム / 運営会社窓口** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / 運営会社窓口** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: - ｜ **Web**: [https://www.ramenings.com/](https://www.ramenings.com/) ｜ **TEL**: `03-6380-0047`
 - **看板料理**: 鴨と大山鶏の丸鶏スープ・全粒粉ストレート麺
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2573,7 +2533,7 @@ https://wakonyosai.com
 
 ### 🍜 [100] 風雲児（ふううんじ）新宿本店 （新宿 / 濃厚鶏白湯つけ麺）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,100円〜1,500円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Webフォーム / 公式サイト** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / 公式サイト** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: - ｜ **Web**: [https://www.fu-unji.com/](https://www.fu-unji.com/) ｜ **TEL**: `03-6413-8480`
 - **看板料理**: 国産鶏白湯と瀬戸内海産魚介の濃厚Wスープつけ麺
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2602,7 +2562,7 @@ https://wakonyosai.com
 
 ### 🍜 [101] ラーメン凪 新宿ゴールデン街店本館 （新宿 / 煮干ラーメン）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,200円〜1,800円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Webフォーム / 運営会社窓口** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / 運営会社窓口** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: - ｜ **Web**: [https://nagispirits.com/](https://nagispirits.com/) ｜ **TEL**: `03-3205-1925`
 - **看板料理**: 20種以上の煮干をブレンドした超濃厚すごい煮干スープ
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2631,7 +2591,7 @@ https://wakonyosai.com
 
 ### 🍜 [102] Jikasei MENSHO 渋谷パルコ店 （渋谷 / 自家製麺・和牛・ヴィーガン）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,300円〜2,200円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@jikaseimensho](https://www.instagram.com/jikaseimensho/) ｜ **Web**: [https://www.instagram.com/jikaseimensho/](https://www.instagram.com/jikaseimensho/) ｜ **TEL**: `-`
 - **看板料理**: 挽きたて自家製麺の和牛醤油・ヴィーガン担々麺
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2660,7 +2620,7 @@ https://wakonyosai.com
 
 ### 🍜 [103] ハラル和牛ラーメン 牛門 渋谷店 （渋谷 / ハラル和牛ラーメン）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,800円〜3,000円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Webフォーム / 公式SNS** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / 公式SNS** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: - ｜ **Web**: [https://gyumon-group.com/](https://gyumon-group.com/) ｜ **TEL**: `-`
 - **看板料理**: 訪日ムスリム客に大人気のハラル認証A5和牛ラーメン
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2689,7 +2649,7 @@ https://wakonyosai.com
 
 ### 🍜 [104] 入鹿TOKYO（イルカトウキョウ）六本木 （六本木 / ポルチーニ醤油ラーメン）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,400円〜2,200円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **公式SNS / ブログ窓口** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **公式SNS / ブログ窓口** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: - ｜ **Web**: [https://ameblo.jp/irukatokyo/](https://ameblo.jp/irukatokyo/) ｜ **TEL**: `-`
 - **看板料理**: 名古屋コーチン・黒豚・伊勢海老・ムール貝のカルテットスープ
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2718,7 +2678,7 @@ https://wakonyosai.com
 
 ### 🍜 [105] 麺創房 無敵家（むてきや）池袋 （池袋 / 濃厚豚骨ラーメン）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,100円〜1,800円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Instagram DM（POP画像添付）** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: [@mutekiya](https://www.instagram.com/mutekiya/) ｜ **Web**: [https://www.mutekiya.com/](https://www.mutekiya.com/) ｜ **TEL**: `03-3982-7656`
 - **看板料理**: 16時間炊き上げたコク旨濃厚豚骨・分厚い角煮チャーシュー
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
@@ -2747,7 +2707,7 @@ https://wakonyosai.com
 
 ### 🍜 [106] 麺処 ほん田 秋葉原本店 （秋葉原 / 自家製麺・醤油・塩）
 - **ティア**: `Tier R-都心：都心有名ラーメン店（一部対応済確認）` ｜ **客単価**: 1,300円〜2,000円 ｜ **ステータス**: `未送信（都心ラーメン枠）`
-- **推奨ルート**: **Webフォーム / 公式サイト** ｜ **添付**: `sample_ramen_pop.png（02_営業用サンプル内）`
+- **推奨ルート**: **Webフォーム / 公式サイト** ｜ **添付**: `sample_ramen_pop.png（ラーメン店向け内）`
 - **SNS**: - ｜ **Web**: [https://noodleshonda.co.jp/](https://noodleshonda.co.jp/) ｜ **TEL**: `-`
 - **看板料理**: 数種のブランド鶏と魚介の清湯スープ＆自家製熟成麺
 - **【Webフォーム件名】**: `【外国人客の券売機・注文対策】店頭用英語POPサンプルのご案内（和魂洋才）`
