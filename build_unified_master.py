@@ -1,7 +1,7 @@
 import os
 import csv
-import re
 import subprocess
+import shutil
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
@@ -9,28 +9,22 @@ from openpyxl.utils import get_column_letter
 BASE_DIR = "/Users/tanabata/.gemini/antigravity/scratch/wakonyosai"
 CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-OUT_XLSX = os.path.join(BASE_DIR, "和魂洋才_統合マスター管理表_全90店舗＆ロードマップ.xlsx")
-OUT_MD = os.path.join(BASE_DIR, "和魂洋才_全90店舗_DMコピペ台帳_最新版.md")
+OUT_XLSX = os.path.join(BASE_DIR, "和魂洋才_統合マスター管理表_全111店舗＆ロードマップ.xlsx")
+OUT_MD = os.path.join(BASE_DIR, "和魂洋才_全111店舗_DMコピペ台帳_最新版.md")
 OUT_HTML = os.path.join(BASE_DIR, "unified_master_roadmap.html")
 OUT_PDF = os.path.join(BASE_DIR, "和魂洋才_統合アクションプラン＆営業ロードマップ_最新版.pdf")
 
 
-# =====================================================================
-# 1. 既存74店舗の読み込みとティア分類
-# =====================================================================
 def classify_tier(price_str, genre_str):
-    """客単価と業態から Tier S（高級料亭・名店）と Tier A（ミドルアッパー専門店）に分類する"""
-    if "ラーメン" in genre_str or "つけ麺" in genre_str or "中華そば" in genre_str:
-        return "Tier R：有名ラーメン店（POP特化）"
-    # 2万円以上・2.5万円以上・3万円以上・4万円以上・20,000円以上を Tier S とする
+    """客単価と業態から Tier S / Tier A に分類する"""
     if any(k in price_str for k in ["2万円〜", "2.5万円", "3万円", "3.5万円", "4万円", "20,000", "25,000", "30,000", "35,000", "40,000"]):
         return "Tier S：高級料亭・名店（2万円〜）"
     return "Tier A：ミドルアッパー専門店（8千円〜2万円）"
 
 
-def get_sample_attachment(no_int, shop_name, tier):
+def get_sample_attachment(no_int, tier):
     """添付すべきサンプルファイル名を返す"""
-    if tier.startswith("Tier R"):
+    if "Tier R" in tier:
         return "sample_ramen_pop.png（02_営業用サンプル内）"
     if no_int <= 21:
         return f"wakonyosai_sample_{no_int}_*.png（個別作成済）"
@@ -43,29 +37,44 @@ def get_recommended_offer(tier):
         return "導入スプリント18万円 / 季節お品書き英訳2.5万円〜（補助金2/3対応）"
     elif tier.startswith("Tier A"):
         return "看板料理3品英語化4,980円〜 / 導入スプリント18万円（補助金2/3対応）"
+    elif "中央線" in tier:
+        return "【最優先】券売機＆こだわりPOP制作パック（買い切り39,800円・対面可）"
     else:
         return "券売機＆こだわりストーリーPOP制作パック（買い切り39,800円税込）"
 
 
-def make_ramen_dm(shop_name, specialty):
+def make_ramen_dm(shop_name, specialty, pain_point=None, is_chuo=False):
     """有名ラーメン店向けの画像添付型DM本文を生成する"""
+    area_intro = (
+        "中央線沿線（荻窪〜立川）を中心に、人気飲食店様の外国人客対応をサポートしております、和魂洋才（Wakonyosai）の七夕と申します。"
+        if is_chuo else
+        "現在、都内の人気飲食店様向けに、外国人ゲストの注文スムーズ化と満足度を高める「インバウンド対応シート」の制作支援を行っております、和魂洋才（Wakonyosai）の七夕と申します。"
+    )
+    pain_text = (
+        f"特に貴店のように【{pain_point}】がある名店では、海外のお客様が券売機や注文方法で迷ってしまい、現場スタッフ様の手が止まってしまうケースが増えています。"
+        if pain_point else
+        "海外のお客様にとって、日本の券売機は「買い方が分からず迷ってしまう」最大の難所であり、現場スタッフ様の負担や回転率低下の原因になりがちです。"
+    )
     return (
         f"{shop_name}様\n"
         "突然のメッセージにて大変失礼いたします。\n"
         "いつも素晴らしいラーメンのご発信を拝見しております！\n\n"
-        "現在、都内の人気飲食店様向けに、外国人ゲストの注文スムーズ化と満足度を高める「インバウンド対応シート」の制作支援を行っております、和魂洋才（Wakonyosai）の七夕と申します。\n\n"
-        "海外のお客様にとって、日本の券売機は「買い方が分からず迷ってしまう」最大の難所であり、現場スタッフ様の負担や回転率低下の原因になりがちです。\n\n"
+        f"{area_intro}\n\n"
+        f"{pain_text}\n\n"
         f"貴店の名物【{specialty}】のこだわりを海外のお客様にも瞬時に伝え、券売機前の渋滞を防ぐための\n"
         "【券売機の買い方 4ステップ ＋ スープ・麺のこだわり英語ストーリー ＋ 替え玉・お好み指差しシート】\n"
         "を1枚にまとめた「店頭・卓上用 英語POPサンプル（添付画像）」を作成いたしました。\n\n"
-        "もし「外国人のお客さんが券売機で迷うのを防ぎたい」「スープや自家製麺のこだわりを英語で伝えたい」というお悩みがございましたら、貴店専用の写真とお品書きで最短3日（買い切り 39,800円税込）にてお作りしております。\n\n"
-        "まずは添付のサンプル画像を、現場の外国人接客のアイデアとしてご自由にお役立ていただけますと幸いです！\n\n"
+        "もし「外国人のお客さんが券売機で迷うのを防ぎたい」「自家製麺やスープのこだわりを英語で伝えたい」というお悩みがございましたら、貴店専用の写真とお品書きで最短3日（買い切り 39,800円税込）にてお作りしております。\n"
+        + ("同じ中央線沿線ですので、お近くへ伺ってのお打ち合わせや実物サンプルのお渡しも大歓迎です。\n\n" if is_chuo else "\n")
+        + "まずは添付のサンプル画像を、現場の外国人接客のアイデアとしてご自由にお役立ていただけますと幸いです！\n\n"
         "▼ 私たちの制作実績・詳細\n"
         "https://wakonyosai.com"
     )
 
 
-# 既存74店舗を mass_attack_list.csv から読み込む
+# =====================================================================
+# 1. 既存74店舗（和食・高級店・ミドルアッパー専門店）の読み込み
+# =====================================================================
 existing_shops = []
 with open(os.path.join(BASE_DIR, "mass_attack_list.csv"), "r", encoding="utf-8-sig") as f:
     reader = csv.DictReader(f)
@@ -82,7 +91,7 @@ with open(os.path.join(BASE_DIR, "mass_attack_list.csv"), "r", encoding="utf-8-s
             "status": row["ステータス"].strip() or "未送信（優先アタック）",
             "route": row["推奨ルート"].strip(),
             "offer": get_recommended_offer(tier),
-            "attachment": get_sample_attachment(no_int, row["店舗名"], tier),
+            "attachment": get_sample_attachment(no_int, tier),
             "ig": row["Instagramアカウント"].strip(),
             "url": row["Webサイト_問い合わせURL"].strip(),
             "phone": row["電話番号"].strip(),
@@ -91,63 +100,113 @@ with open(os.path.join(BASE_DIR, "mass_attack_list.csv"), "r", encoding="utf-8-s
             "memo": ""
         })
 
-# No順に昇順ソート（No.20とNo.21のズレを綺麗に修正）
 existing_shops.sort(key=lambda x: x["no"])
 
 # =====================================================================
-# 2. 新規追加：有名・行列ラーメン店 16店舗（No. 75〜90）
+# 2. 【最優先・新設】中央線沿線 ラーメン名店 21店舗（No. 75〜95）
+#    荻窪・阿佐ヶ谷・西荻窪・吉祥寺・三鷹・武蔵境・小金井・国分寺・国立・立川
 # =====================================================================
-ramen_shops_raw = [
-    (75, "銀座 八五（はちごう）", "銀座", "清湯中華そば", "1,200円〜2,000円", "@ginza_hachigou", "https://katsumoto-japan.com/ginza_hachigou.html", "-", "タレを使わない黄金のコンソメ風中華そば（ミシュラン掲載）", "Instagram DM（POP画像添付）"),
-    (76, "銀座 むぎとオリーブ 銀座本店", "銀座", "蛤・鶏SOBA", "1,200円〜1,800円", "@mugiolive", "https://www.instagram.com/mugiolive/", "-", "三重県桑名産ハマグリと大山鶏のトリプルSOBA", "Instagram DM（POP画像添付）"),
-    (77, "銀座 篝（かがり）本店", "銀座", "鶏白湯SOBA", "1,300円〜2,000円", "-", "https://kagari.thebase.in/", "-", "濃厚クリーミーな極上鶏白湯SOBAと季節野菜", "Webフォーム / 店頭案内"),
-    (78, "つじ田 銀座店", "銀座", "濃厚つけ麺", "1,100円〜1,600円", "@tsujita_japan", "https://tsukemen-tsujita.com/", "-", "濃厚豚骨魚介つけ麺（すだち・黒七味の3段階味変）", "Instagram DM（POP画像添付）"),
-    (79, "麺 みつヰ（田原町・浅草）", "浅草", "手もみ中華そば", "1,100円〜1,600円", "@men.mitsuwi", "https://www.instagram.com/men.mitsuwi/", "-", "自家製手もみ多加水麺と芳醇な醤油スープ", "Instagram DM（POP画像添付）"),
-    (80, "浅草 よろゐ屋", "浅草", "和風醤油ラーメン", "1,000円〜1,500円", "-", "https://www.yoroiya.jp/", "03-3845-4618", "柚子香る和風出汁の老舗醤油ラーメンと双子味玉", "Webフォーム / 公式サイト"),
-    (81, "らーめん 鴨to葱 上野御徒町本店", "上野", "鴨だしラーメン", "1,100円〜1,700円", "@ramen_kamo_to_negi", "https://www.instagram.com/ramen_kamo_to_negi/", "-", "鴨と葱と水のみで炊き上げた極上鴨コンフィ麺", "Instagram DM（POP画像添付）"),
-    (82, "麺屋 海神（かいじん）新宿本店", "新宿", "あら炊き塩ラーメン", "1,000円〜1,500円", "-", "https://menya-kaijin.tokyo/", "03-3356-5658", "日替わり鮮魚のあら炊き透き通る極上塩スープ", "Webフォーム / 公式サイト"),
-    (83, "らぁ麺 はやし田 新宿本店", "新宿", "鴨・地鶏醤油ラーメン", "1,000円〜1,500円", "-", "https://www.ramenings.com/", "03-6380-0047", "鴨と大山鶏の丸鶏スープ・全粒粉ストレート麺", "Webフォーム / 運営会社窓口"),
-    (84, "風雲児（ふううんじ）新宿本店", "新宿", "濃厚鶏白湯つけ麺", "1,100円〜1,500円", "-", "https://www.fu-unji.com/", "03-6413-8480", "国産鶏白湯と瀬戸内海産魚介の濃厚Wスープつけ麺", "Webフォーム / 公式サイト"),
-    (85, "ラーメン凪 新宿ゴールデン街店本館", "新宿", "煮干ラーメン", "1,200円〜1,800円", "-", "https://nagispirits.com/", "03-3205-1925", "20種以上の煮干をブレンドした超濃厚すごい煮干スープ", "Webフォーム / 運営会社窓口"),
-    (86, "Jikasei MENSHO 渋谷パルコ店", "渋谷", "自家製麺・和牛・ヴィーガン", "1,300円〜2,200円", "@jikaseimensho", "https://www.instagram.com/jikaseimensho/", "-", "挽きたて自家製麺の和牛醤油・ヴィーガン担々麺", "Instagram DM（POP画像添付）"),
-    (87, "ハラル和牛ラーメン 牛門 渋谷店", "渋谷", "ハラル和牛ラーメン", "1,800円〜3,000円", "-", "https://gyumon-group.com/", "-", "訪日ムスリム客に大人気のハラル認証A5和牛ラーメン", "Webフォーム / 公式SNS"),
-    (88, "入鹿TOKYO（イルカトウキョウ）六本木", "六本木", "ポルチーニ醤油ラーメン", "1,400円〜2,200円", "-", "https://ameblo.jp/irukatokyo/", "-", "名古屋コーチン・黒豚・伊勢海老・ムール貝のカルテットスープ", "公式SNS / ブログ窓口"),
-    (89, "麺創房 無敵家（むてきや）池袋", "池袋", "濃厚豚骨ラーメン", "1,100円〜1,800円", "@mutekiya", "https://www.mutekiya.com/", "03-3982-7656", "16時間炊き上げたコク旨濃厚豚骨・分厚い角煮チャーシュー", "Instagram DM（POP画像添付）"),
-    (90, "麺処 ほん田 秋葉原本店", "秋葉原", "自家製麺・醤油・塩", "1,300円〜2,000円", "-", "https://noodleshonda.co.jp/", "-", "数種のブランド鶏と魚介の清湯スープ＆自家製熟成麺", "Webフォーム / 公式サイト"),
+chuo_ramen_raw = [
+    # (No, 店舗名, エリア, 業態, 客単価, IG/SNS, Web/SNS URL, TEL, 看板料理, 推奨ルート, インバウンド刺さりポイント＆メモ)
+    (75, "荻窪中華そば 春木屋 荻窪本店", "荻窪", "東京醤油中華そば", "1,000円〜1,500円", "@harukiya_ogikubo", "https://www.haruki-ya.co.jp/", "03-3391-4868", "昭和創業・極上ラード蓋と自家製ちぢれ麺の伝統中華そば", "Instagram DM / 来店挨拶（徒歩圏）", "歴史ストーリーが外国人に超刺さる！英語対応余地大"),
+    (76, "味噌っ子 ふっく", "荻窪", "濃厚味噌ラーメン", "1,000円〜1,400円", "X公式中心", "https://tabelog.com/tokyo/A1319/A131906/13226515/", "-", "炒めもやしと濃厚豚骨味噌スープ・極太麺（百名店）", "店頭来店・POP手渡し / X", "券売機＆もやし大盛無料ルールを英語化すると即喜ばれる"),
+    (77, "RAMEN CiQUE（ラーメン チキュウ）", "阿佐ヶ谷", "淡麗塩ラーメン", "1,000円〜1,500円", "X公式中心", "https://tabelog.com/tokyo/A1319/A131905/13097254/", "-", "繊細な淡麗塩スープと名物焼きトマトトッピング（百名店）", "店頭来店・POP手渡し / X", "焼きトマトの意味・無化調のこだわりを英語で伝える価値大"),
+    (78, "麺処 一笑（いっしょう）", "阿佐ヶ谷", "濃厚豚骨・別盛り野菜", "1,000円〜1,400円", "X:@isshoutonkotsu", "https://x.com/isshoutonkotsu", "03-6383-1304", "濃厚豚骨らーめん＆選べる別盛り野菜（プレーン/しび/赤/黒）", "X DM / 来店POP手渡し", "別盛りトッピング選択が外国人に超難関！指差しシート需要特大"),
+    (79, "麺尊 RAGE（めんそん れいじ）", "西荻窪", "軍鶏そば・まぜそば", "1,100円〜1,600円", "@menson_rage", "https://www.instagram.com/menson_rage/", "03-6913-5845", "ミシュランビブグルマン・軍鶏そば＆特製まぜそば", "Instagram DM（POP画像添付）", "ミシュラン掲載で外国人急増中。軍鶏・まぜそば食べ方英語POP最適"),
+    (80, "つけ麺 えん寺 吉祥寺総本店", "吉祥寺", "濃厚ベジポタつけ麺", "1,000円〜1,500円", "-", "https://tabelog.com/tokyo/A1320/A132001/13103468/", "-", "元祖ベジポタ濃厚スープ＆選べる3種の極太麺（胚芽麺等）", "店頭来店・POP手渡し（南口1分）", "井の頭公園・ジブリ帰りの外国人激増！3種の麺選び＋スープ割り英語化必須"),
+    (81, "洞くつ家（どうくつや）", "吉祥寺", "家系ラーメン", "950円〜1,400円", "-", "https://tabelog.com/tokyo/A1320/A132001/13005926/", "0422-46-9121", "吉祥寺随一の行列家系・濃厚豚骨醤油ラーメン", "店頭来店・POP手渡し（南口3分）", "「硬さ・濃さ・油」のコールが外国人最大の壁！卓上指差しPOP即決候補"),
+    (82, "ホープ軒本舗 吉祥寺店", "吉祥寺", "東京豚骨背脂醤油", "900円〜1,300円", "-", "https://www.hopeken-honpo.jp/", "0422-20-0530", "昭和13年ルーツ・東京背脂豚骨醤油＆特製スパイス唐華", "Webフォーム / 店頭来店（北口3分）", "吉祥寺の老舗。秘伝スパイス唐華や味変の英語ストーリーが魅力的"),
+    (83, "麺屋 さくら井", "三鷹", "淡麗醤油・煮干そば", "1,100円〜1,800円", "@menya_sakurai", "https://www.instagram.com/menya_sakurai/", "-", "三鷹屈指の大行列・大山鶏と魚介の特製醤油らぁ麺（百名店）", "Instagram DM（POP画像添付）", "2025年移転新装で勢い抜群。ジブリ帰りの外国人客向け英語POP好相性"),
+    (84, "中華そば みたか", "三鷹", "自家製麺中華そば", "800円〜1,200円", "@chukasoba_mitaka", "https://www.instagram.com/chukasoba_mitaka/", "0422-71-6787", "伝説「江ぐち」継承・毎朝打つ自家製麺とノスタルジック中華そば", "Instagram DM / 来店挨拶（南口3分）", "ジブリ美術館バス停すぐ！外国人が迷う独特な注文方式を英語POPで解決"),
+    (85, "鶏こく中華 すず喜（夜：すず鬼）", "三鷹", "鶏こく中華 / スタミナ系", "1,000円〜1,400円", "X公式中心", "https://tabelog.com/tokyo/A1320/A132002/13215362/", "-", "昼は極上「鶏こく中華」、夜は行列「スタミナ満点すず鬼」", "店頭来店・POP手渡し（南口2分）", "昼夜二毛作＆夜のコール（ニンニク・ショウガ・背脂）英語ガイド需要絶大"),
+    (86, "珍々亭（ちんちんてい）", "武蔵境", "元祖油そば（発祥店）", "850円〜1,200円", "X公式中心", "https://chinchintei.thebase.in/", "0422-51-2041", "1954年創業「油そば発祥の超老舗」・お酢とラー油で混ぜる逸品", "店頭来店・POP手渡し / 通販窓口", "★超狙い目！外国人が「汁がない！食べ方が分からない」と必ず迷うため破壊力抜群"),
+    (87, "東京味噌らーめん 鶉（うずら）", "武蔵境", "無化調味噌ラーメン", "1,000円〜1,500円", "X:@tatsu2502", "https://x.com/tatsu2502", "-", "数種のブレンド味噌無化調スープ＆自家製手揉み平打ち麺（百名店）", "X DM / 店頭来店（北口4分）", "ワンオペで忙しいため「英語POPを貼るだけで接客自動化」が強烈に刺さる"),
+    (88, "くじら食堂 nonowa東小金井店", "東小金井", "手揉み自家製麺・油そば", "1,000円〜1,500円", "X:@ks0154154", "https://x.com/ks0154154", "042-383-5322", "注文後手揉み自家製麺の極上醤油＆油そば（百名店）", "X DM / 店頭来店（駅直結）", "駅高架下でアクセス最高。手揉み麺と油そばの食べ方英語POPで単価UP"),
+    (89, "一平ソバ（いっぺいそば）", "武蔵小金井", "武蔵野油そば", "850円〜1,200円", "@ippeisoba", "https://www.instagram.com/ippeisoba/", "042-384-6217", "武蔵野ご当地名物「油そば」と秘伝タレ・お酢＆ラー油の味変", "Instagram DM（POP画像添付）", "油そばの混ぜ方・味変3ステップ英語POPの提案がドンピシャ"),
+    (90, "中華そば ムタヒロ 1号店", "国分寺", "煮干そば・鶏そば", "950円〜1,400円", "@mutahiro_group", "https://www.instagram.com/mutahiro_group/", "042-328-4339", "背脂煮干の「ワハハ煮干そば」と名物親父・活気ある名店", "Instagram DM（POP画像添付）", "国分寺駅南口1分。グループ展開しており1店採用で複数店舗横展開のチャンス大！"),
+    (91, "つけ麺 紅葉（もみじ）", "国分寺", "6種麺の濃厚つけ麺", "1,000円〜1,500円", "X公式中心", "https://tabelog.com/tokyo/A1325/A132502/13092184/", "042-326-3201", "6種類の自家製麺（太麺・平打・変り麺等）から選ぶ濃厚つけ麺（百名店）", "店頭来店・POP手渡し（南口5分）", "★超狙い目！6種類の麺の選び方が外国人には完全ブラックボックス。英語ガイド必須"),
+    (92, "中華そば 初代 修（のぶ）", "国立", "魚介豚骨Wスープ", "950円〜1,400円", "X:@shodainobu", "https://x.com/shodainobu", "042-571-7888", "青葉系譜の動物系×魚介系Wスープ中華そば・つけ麺", "X DM / 店頭来店（富士見通り）", "国立の一橋大留学生・外国人訪問者多し。Wスープとつけ麺ガイドが有効"),
+    (93, "らーめん愉悦処 鏡花（きょうか）立川本店", "立川", "和モダン極上醤油・塩", "1,300円〜2,000円", "X公式中心", "https://tabelog.com/tokyo/A1329/A132901/13005988/", "042-525-3371", "立川を代表する和モダン空間・極醤油＆極塩らーめん（百名店常連）", "店頭来店・POP手渡し（南口6分）", "★和魂洋才の世界観と相性100点！高単価・和の美学が光る立川No.1名店"),
+    (94, "麺処 井の庄 立川店（たま館）", "立川", "濃厚魚介豚骨・辛辛魚", "1,050円〜1,500円", "@inosho_tachikawa", "https://www.instagram.com/inosho_tachikawa/", "042-527-6266", "激辛＆濃厚魚介豚骨「辛辛魚」らーめん・つけ麺", "Instagram DM / 店頭来店（南口3分）", "辛さ控えめ〜激辛のレベル選択＋つけ麺食べ方が外国人に大人気！"),
+    (95, "楽観（らっかん）立川店", "立川", "オリーブオイル淡麗系", "1,000円〜1,500円", "@rakkanjpn", "https://www.instagram.com/rakkanjpn/", "042-521-5366", "100%ピュアオリーブオイル香る「琥珀（醤油）」「パール（塩）」", "Instagram DM（POP画像添付）", "昭和記念公園側の北口徒歩4分！海外展開もしているブランドで英語化意識が高い"),
 ]
 
-ramen_shops = []
-for no_int, name, area, genre, price, ig, url, phone, specialty, route in ramen_shops_raw:
-    tier = "Tier R：有名ラーメン店（POP特化）"
-    ramen_shops.append({
+chuo_ramen_shops = []
+for no_int, name, area, genre, price, ig, url, phone, specialty, route, memo in chuo_ramen_raw:
+    tier = "★Tier R-優先：中央線沿線ラーメン（対面・DM即動）"
+    pain = memo.split("！")[0] if "！" in memo else "独自の注文方法やこだわりの食べ方"
+    chuo_ramen_shops.append({
         "no": no_int,
         "tier": tier,
         "name": name,
         "area": area,
         "genre": genre,
         "price": price,
-        "status": "未送信（新規ラーメン枠）",
+        "status": "未送信（★中央線最優先）",
         "route": route,
         "offer": get_recommended_offer(tier),
-        "attachment": get_sample_attachment(no_int, name, tier),
+        "attachment": get_sample_attachment(no_int, tier),
         "ig": ig,
         "url": url,
         "phone": phone,
         "specialty": specialty,
-        "message": make_ramen_dm(name, specialty),
-        "memo": "sample_ramen_pop.png を添付送信"
+        "message": make_ramen_dm(name, specialty, pain_point=pain, is_chuo=True),
+        "memo": memo
     })
 
-all_shops = existing_shops + ramen_shops
+# =====================================================================
+# 3. 都心有名ラーメン店 16店舗（No. 96〜111）
+# =====================================================================
+central_ramen_raw = [
+    (96, "銀座 八五（はちごう）", "銀座", "清湯中華そば", "1,200円〜2,000円", "@ginza_hachigou", "https://katsumoto-japan.com/ginza_hachigou.html", "-", "タレを使わない黄金のコンソメ風中華そば（ミシュラン掲載）", "Instagram DM（POP画像添付）"),
+    (97, "銀座 むぎとオリーブ 銀座本店", "銀座", "蛤・鶏SOBA", "1,200円〜1,800円", "@mugiolive", "https://www.instagram.com/mugiolive/", "-", "三重県桑名産ハマグリと大山鶏のトリプルSOBA", "Instagram DM（POP画像添付）"),
+    (98, "銀座 篝（かがり）本店", "銀座", "鶏白湯SOBA", "1,300円〜2,000円", "-", "https://kagari.thebase.in/", "-", "濃厚クリーミーな極上鶏白湯SOBAと季節野菜", "Webフォーム / 店頭案内"),
+    (99, "つじ田 銀座店", "銀座", "濃厚つけ麺", "1,100円〜1,600円", "@tsujita_japan", "https://tsukemen-tsujita.com/", "-", "濃厚豚骨魚介つけ麺（すだち・黒七味の3段階味変）", "Instagram DM（POP画像添付）"),
+    (100, "麺 みつヰ（田原町・浅草）", "浅草", "手もみ中華そば", "1,100円〜1,600円", "@men.mitsuwi", "https://www.instagram.com/men.mitsuwi/", "-", "自家製手もみ多加水麺と芳醇な醤油スープ", "Instagram DM（POP画像添付）"),
+    (101, "浅草 よろゐ屋", "浅草", "和風醤油ラーメン", "1,000円〜1,500円", "-", "https://www.yoroiya.jp/", "03-3845-4618", "柚子香る和風出汁の老舗醤油ラーメンと双子味玉", "Webフォーム / 公式サイト"),
+    (102, "らーめん 鴨to葱 上野御徒町本店", "上野", "鴨だしラーメン", "1,100円〜1,700円", "@ramen_kamo_to_negi", "https://www.instagram.com/ramen_kamo_to_negi/", "-", "鴨と葱と水のみで炊き上げた極上鴨コンフィ麺", "Instagram DM（POP画像添付）"),
+    (103, "麺屋 海神（かいじん）新宿本店", "新宿", "あら炊き塩ラーメン", "1,000円〜1,500円", "-", "https://menya-kaijin.tokyo/", "03-3356-5658", "日替わり鮮魚のあら炊き透き通る極上塩スープ", "Webフォーム / 公式サイト"),
+    (104, "らぁ麺 はやし田 新宿本店", "新宿", "鴨・地鶏醤油ラーメン", "1,000円〜1,500円", "-", "https://www.ramenings.com/", "03-6380-0047", "鴨と大山鶏の丸鶏スープ・全粒粉ストレート麺", "Webフォーム / 運営会社窓口"),
+    (105, "風雲児（ふううんじ）新宿本店", "新宿", "濃厚鶏白湯つけ麺", "1,100円〜1,500円", "-", "https://www.fu-unji.com/", "03-6413-8480", "国産鶏白湯と瀬戸内海産魚介の濃厚Wスープつけ麺", "Webフォーム / 公式サイト"),
+    (106, "ラーメン凪 新宿ゴールデン街店本館", "新宿", "煮干ラーメン", "1,200円〜1,800円", "-", "https://nagispirits.com/", "03-3205-1925", "20種以上の煮干をブレンドした超濃厚すごい煮干スープ", "Webフォーム / 運営会社窓口"),
+    (107, "Jikasei MENSHO 渋谷パルコ店", "渋谷", "自家製麺・和牛・ヴィーガン", "1,300円〜2,200円", "@jikaseimensho", "https://www.instagram.com/jikaseimensho/", "-", "挽きたて自家製麺の和牛醤油・ヴィーガン担々麺", "Instagram DM（POP画像添付）"),
+    (108, "ハラル和牛ラーメン 牛門 渋谷店", "渋谷", "ハラル和牛ラーメン", "1,800円〜3,000円", "-", "https://gyumon-group.com/", "-", "訪日ムスリム客に大人気のハラル認証A5和牛ラーメン", "Webフォーム / 公式SNS"),
+    (109, "入鹿TOKYO（イルカトウキョウ）六本木", "六本木", "ポルチーニ醤油ラーメン", "1,400円〜2,200円", "-", "https://ameblo.jp/irukatokyo/", "-", "名古屋コーチン・黒豚・伊勢海老・ムール貝のカルテットスープ", "公式SNS / ブログ窓口"),
+    (110, "麺創房 無敵家（むてきや）池袋", "池袋", "濃厚豚骨ラーメン", "1,100円〜1,800円", "@mutekiya", "https://www.mutekiya.com/", "03-3982-7656", "16時間炊き上げたコク旨濃厚豚骨・分厚い角煮チャーシュー", "Instagram DM（POP画像添付）"),
+    (111, "麺処 ほん田 秋葉原本店", "秋葉原", "自家製麺・醤油・塩", "1,300円〜2,000円", "-", "https://noodleshonda.co.jp/", "-", "数種のブランド鶏と魚介の清湯スープ＆自家製熟成麺", "Webフォーム / 公式サイト"),
+]
+
+central_ramen_shops = []
+for no_int, name, area, genre, price, ig, url, phone, specialty, route in central_ramen_raw:
+    tier = "Tier R-都心：都心有名ラーメン店（一部対応済確認）"
+    central_ramen_shops.append({
+        "no": no_int,
+        "tier": tier,
+        "name": name,
+        "area": area,
+        "genre": genre,
+        "price": price,
+        "status": "未送信（都心ラーメン枠）",
+        "route": route,
+        "offer": get_recommended_offer(tier),
+        "attachment": get_sample_attachment(no_int, tier),
+        "ig": ig,
+        "url": url,
+        "phone": phone,
+        "specialty": specialty,
+        "message": make_ramen_dm(name, specialty, is_chuo=False),
+        "memo": "既対応の場合はこだわりストーリー刷新を提案"
+    })
+
+all_shops = existing_shops + chuo_ramen_shops + central_ramen_shops
 print(f"Total unified shops: {len(all_shops)}")
 
 
 # =====================================================================
-# 3. 統合マスターExcelブック生成（4シート構成）
+# 4. 統合マスターExcelブック生成（4シート構成）
 # =====================================================================
 wb = openpyxl.Workbook()
 
-# 共通スタイル定義
 FONT_FAMILY = "Hiragino Kaku Gothic ProN"
 thin_border = Border(
     left=Side(style="thin", color="CBD5E1"),
@@ -157,19 +216,17 @@ thin_border = Border(
 )
 header_fill = PatternFill(start_color="0F172A", end_color="0F172A", fill_type="solid")
 header_font = Font(name=FONT_FAMILY, size=10, bold=True, color="FFFFFF")
-title_font = Font(name=FONT_FAMILY, size=14, bold=True, color="0F172A")
 sub_font = Font(name=FONT_FAMILY, size=10, bold=True, color="B45309")
 regular_font = Font(name=FONT_FAMILY, size=9.5, color="1E293B")
 bold_font = Font(name=FONT_FAMILY, size=9.5, bold=True, color="0F172A")
 link_font = Font(name=FONT_FAMILY, size=9.5, color="0284C7", underline="single")
 
-# 色分け塗りつぶし
-fill_tier_s = PatternFill(start_color="FEF3C7", end_color="FEF3C7", fill_type="solid")   # ゴールド系
-fill_tier_a = PatternFill(start_color="DBEAFE", end_color="DBEAFE", fill_type="solid")   # ブルー系
-fill_tier_r = PatternFill(start_color="FEE2E2", end_color="FEE2E2", fill_type="solid")   # レッド系
-fill_done = PatternFill(start_color="DCFCE7", end_color="DCFCE7", fill_type="solid")     # グリーン（送信済）
-fill_todo = PatternFill(start_color="FFFBEB", end_color="FFFBEB", fill_type="solid")     # 薄い黄色（未送信）
-fill_card = PatternFill(start_color="F8FAFC", end_color="F8FAFC", fill_type="solid")
+fill_tier_s = PatternFill(start_color="FEF3C7", end_color="FEF3C7", fill_type="solid")      # ゴールド（高級）
+fill_tier_a = PatternFill(start_color="DBEAFE", end_color="DBEAFE", fill_type="solid")      # ブルー（ミドルアッパー）
+fill_tier_r_chuo = PatternFill(start_color="FFEDD5", end_color="FFEDD5", fill_type="solid") # 鮮やかなオレンジ（★中央線ラーメン最優先）
+fill_tier_r_city = PatternFill(start_color="FEE2E2", end_color="FEE2E2", fill_type="solid") # 薄いレッド（都心ラーメン）
+fill_done = PatternFill(start_color="DCFCE7", end_color="DCFCE7", fill_type="solid")        # グリーン（送信済）
+fill_todo = PatternFill(start_color="FFFBEB", end_color="FFFBEB", fill_type="solid")        # 薄い黄色（未送信）
 
 # ---------------------------------------------------------------------
 # SHEET 1: ① KPI＆進捗ダッシュボード
@@ -178,12 +235,11 @@ ws1 = wb.active
 ws1.title = "① KPI＆進捗ダッシュボード"
 ws1.views.sheetView[0].showGridLines = True
 
-ws1["B2"] = "和魂洋才（WAKONYOSAI）統合営業マスター管理表"
+ws1["B2"] = "和魂洋才（WAKONYOSAI）統合営業マスター管理表【全111店舗版】"
 ws1["B2"].font = Font(name=FONT_FAMILY, size=16, bold=True, color="0F172A")
-ws1["B3"] = "最終更新：2026年12月01日 ｜ 高級料亭・ミドルアッパー専門店・行列ラーメン店 全90店舗＆SNS・行動計画 一体型"
+ws1["B3"] = "最終更新：2026年12月01日 ｜ 高級料亭・ミドルアッパー専門店・★中央線沿線ラーメン（荻窪〜立川）・都心ラーメン 一体型"
 ws1["B3"].font = Font(name=FONT_FAMILY, size=10, color="64748B")
 
-# KPIサマリー表（数式連動）
 ws1["B5"] = "■ 1. アタックリスト全体進捗（シート②のステータス変更で自動集計されます）"
 ws1["B5"].font = sub_font
 
@@ -195,20 +251,21 @@ for idx, h in enumerate(kpi_headers, start=2):
     cell.alignment = Alignment(horizontal="center", vertical="center")
     cell.border = thin_border
 
-sheet2_ref = "'② 全90店舗アタックリスト'"
+sheet2_ref = "'② 全111店舗アタックリスト'"
 kpi_rows = [
-    ("全ターゲット店舗数（合計）", f"=COUNTA({sheet2_ref}!C2:C200)", "100.0%", "全業態カバー（東京・京都・大阪）"),
-    ("　├ Tier S：高級料亭・名店（2万円〜）", f"=COUNTIF({sheet2_ref}!B2:B200,\"Tier S*\")", "=C8/$C$7", "導入スプリント18万円 / お品書き2.5万円〜（補助金対応）"),
-    ("　├ Tier A：ミドルアッパー専門店（8千円〜2万円）", f"=COUNTIF({sheet2_ref}!B2:B200,\"Tier A*\")", "=C9/$C$7", "看板料理3品4,980円〜 / 導入スプリント18万円（補助金対応）"),
-    ("　└ Tier R：有名ラーメン店（POP特化）", f"=COUNTIF({sheet2_ref}!B2:B200,\"Tier R*\")", "=C10/$C$7", "券売機＆こだわりストーリーPOP（買い切り39,800円税込）"),
-    ("送信完了（アプローチ済）", f"=COUNTIF({sheet2_ref}!G2:G200,\"*送信済*\")", "=C11/$C$7", "返信待ち・フォローアップ対象"),
-    ("未送信（これからアプローチ対象）", f"=C7-C11", "=C12/$C$7", "毎日5〜10件ずつDM／フォーム送信を実行"),
-    ("商談中・サンプル返信あり", f"=COUNTIF({sheet2_ref}!G2:G200,\"*商談*\")+COUNTIF({sheet2_ref}!G2:G200,\"*返信*\")", "=C13/$C$7", "Zoom無料相談・試作シート納品へ誘導"),
-    ("成約・受注完了", f"=COUNTIF({sheet2_ref}!G2:G200,\"*成約*\")", "=C14/$C$7", "着手金50%回収＆即時制作スタート"),
+    ("全ターゲット店舗数（合計）", f"=COUNTA({sheet2_ref}!C2:C200)", "100.0%", "全業態カバー（中央線沿線・都心・京都・大阪）"),
+    ("　├ ★Tier R-優先：中央線沿線ラーメン（荻窪〜立川）", f"=COUNTIF({sheet2_ref}!B2:B200,\"★Tier R-優先*\")", "=C8/$C$7", "【最優先・英語未対応多数】券売機POP 39,800円（来店手渡し可）"),
+    ("　├ Tier A：ミドルアッパー専門店（8千円〜2万円）", f"=COUNTIF({sheet2_ref}!B2:B200,\"Tier A*\")", "=C9/$C$7", "看板料理3品4,980円〜 / 導入スプリント18万円（補助金2/3対応）"),
+    ("　├ Tier S：高級料亭・名店（2万円〜）", f"=COUNTIF({sheet2_ref}!B2:B200,\"Tier S*\")", "=C10/$C$7", "導入スプリント18万円 / お品書き2.5万円〜（補助金2/3対応）"),
+    ("　└ Tier R-都心：都心有名ラーメン店（銀座・新宿等）", f"=COUNTIF({sheet2_ref}!B2:B200,\"Tier R-都心*\")", "=C11/$C$7", "券売機＆こだわりストーリーPOP（買い切り39,800円税込）"),
+    ("送信完了（アプローチ済）", f"=COUNTIF({sheet2_ref}!G2:G200,\"*送信済*\")", "=C12/$C$7", "返信待ち・フォローアップ対象"),
+    ("未送信（これからアプローチ対象）", f"=C7-C12", "=C13/$C$7", "まずは★中央線ラーメン21店舗へ集中アタック！"),
+    ("商談中・サンプル返信あり", f"=COUNTIF({sheet2_ref}!G2:G200,\"*商談*\")+COUNTIF({sheet2_ref}!G2:G200,\"*返信*\")", "=C14/$C$7", "Zoom無料相談・店頭訪問・試作シート納品へ誘導"),
+    ("成約・受注完了", f"=COUNTIF({sheet2_ref}!G2:G200,\"*成約*\")", "=C15/$C$7", "着手金回収＆即時制作スタート"),
 ]
 
 for r_offset, (label, formula_cnt, formula_pct, note) in enumerate(kpi_rows, start=7):
-    ws1.cell(row=r_offset, column=2, value=label).font = bold_font if r_offset in (7, 11, 14) else regular_font
+    ws1.cell(row=r_offset, column=2, value=label).font = bold_font if r_offset in (7, 8, 12, 15) else regular_font
     c_cnt = ws1.cell(row=r_offset, column=3, value=formula_cnt)
     c_cnt.font = bold_font
     c_cnt.alignment = Alignment(horizontal="right", vertical="center")
@@ -220,42 +277,43 @@ for r_offset, (label, formula_cnt, formula_pct, note) in enumerate(kpi_rows, sta
     if isinstance(formula_pct, str) and formula_pct.startswith("="):
         c_pct.number_format = "0.0%"
 
-    c_note = ws1.cell(row=r_offset, column=5, value=note)
-    c_note.font = regular_font
+    ws1.cell(row=r_offset, column=5, value=note).font = regular_font
 
     for col in range(2, 6):
         cell = ws1.cell(row=r_offset, column=col)
         cell.border = thin_border
         if r_offset == 8:
-            cell.fill = fill_tier_s
+            cell.fill = fill_tier_r_chuo
         elif r_offset == 9:
             cell.fill = fill_tier_a
         elif r_offset == 10:
-            cell.fill = fill_tier_r
-        elif r_offset in (11, 14):
+            cell.fill = fill_tier_s
+        elif r_offset == 11:
+            cell.fill = fill_tier_r_city
+        elif r_offset in (12, 15):
             cell.fill = fill_done
 
 # 目標収益モデル表
-ws1["B17"] = "■ 2. 2026年12月 収益目標シミュレーション（目標月商：70万円）"
-ws1["B17"].font = sub_font
+ws1["B18"] = "■ 2. 2026年12月 収益目標シミュレーション（目標月商：70万円）"
+ws1["B18"].font = sub_font
 
 rev_headers = ["収益柱（商品・プラン）", "対象ティア", "単価（税込/目安）", "目標件数", "想定売上（自動計算）"]
 for idx, h in enumerate(rev_headers, start=2):
-    cell = ws1.cell(row=18, column=idx, value=h)
+    cell = ws1.cell(row=19, column=idx, value=h)
     cell.fill = header_fill
     cell.font = header_font
     cell.alignment = Alignment(horizontal="center", vertical="center")
     cell.border = thin_border
 
 rev_rows = [
-    ("① おもてなし英語 導入スプリント（全部入り）", "Tier S / Tier A", 180000, 2, "=D19*E19"),
-    ("② 有名ラーメン店 券売機＆こだわりPOPパック", "Tier R（ラーメン）", 39800, 4, "=D20*E20"),
-    ("③ 季節のお品書き英訳 / 指差しガイド制作", "Tier S / Tier A", 50000, 2, "=D21*E21"),
-    ("④ 既存・月額顧問レッスン（銀座稲葉様 ほか）", "Tier S（継続）", 100000, 1, "=D22*E22"),
-    ("⑤ 看板料理3品お試しパック（フロント商品）", "Tier A（入口）", 4980, 4, "=D23*E23"),
+    ("① 中央線ラーメン店 券売機＆こだわりPOPパック（最速回収柱）", "★Tier R-優先（中央線）", 39800, 5, "=D20*E20"),
+    ("② おもてなし英語 導入スプリント（全部入り）", "Tier S / Tier A", 180000, 2, "=D21*E21"),
+    ("③ 既存・月額顧問レッスン（銀座稲葉様 ほか）", "Tier S（継続）", 100000, 1, "=D22*E22"),
+    ("④ 季節のお品書き英訳 / 指差しガイド制作", "Tier S / Tier A", 50000, 2, "=D23*E23"),
+    ("⑤ 看板料理3品お試しパック（フロント入口）", "Tier A", 4980, 4, "=D24*E24"),
 ]
 
-for idx, (prod, tgt, unit_p, qty, form_sum) in enumerate(rev_rows, start=19):
+for idx, (prod, tgt, unit_p, qty, form_sum) in enumerate(rev_rows, start=20):
     ws1.cell(row=idx, column=2, value=prod).font = bold_font
     ws1.cell(row=idx, column=3, value=tgt).font = regular_font
     c_u = ws1.cell(row=idx, column=4, value=unit_p)
@@ -271,38 +329,37 @@ for idx, (prod, tgt, unit_p, qty, form_sum) in enumerate(rev_rows, start=19):
     for col in range(2, 7):
         ws1.cell(row=idx, column=col).border = thin_border
 
-# 合計行
-ws1.cell(row=24, column=2, value="【合計】月商シミュレーション").font = Font(name=FONT_FAMILY, size=10.5, bold=True, color="0F172A")
-ws1.cell(row=24, column=5, value="=SUM(E19:E23)").number_format = "0\" 件\""
-ws1.cell(row=24, column=5).font = bold_font
-ws1.cell(row=24, column=5).alignment = Alignment(horizontal="center")
-ws1.cell(row=24, column=6, value="=SUM(F19:F23)").number_format = "¥#,##0"
-ws1.cell(row=24, column=6).font = Font(name=FONT_FAMILY, size=11, bold=True, color="15803D")
+ws1.cell(row=25, column=2, value="【合計】月商シミュレーション").font = Font(name=FONT_FAMILY, size=10.5, bold=True, color="0F172A")
+ws1.cell(row=25, column=5, value="=SUM(E20:E24)").number_format = "0\" 件\""
+ws1.cell(row=25, column=5).font = bold_font
+ws1.cell(row=25, column=5).alignment = Alignment(horizontal="center")
+ws1.cell(row=25, column=6, value="=SUM(F20:F24)").number_format = "¥#,##0"
+ws1.cell(row=25, column=6).font = Font(name=FONT_FAMILY, size=11, bold=True, color="15803D")
 for col in range(2, 7):
-    ws1.cell(row=24, column=col).border = thin_border
-    ws1.cell(row=24, column=col).fill = fill_done
+    ws1.cell(row=25, column=col).border = thin_border
+    ws1.cell(row=25, column=col).fill = fill_done
 
-ws1["B26"] = "💡 補助金フックの活用：Tier S・Tier A の導入スプリント（18万円）や英語HP制作は、国の「小規模事業者持続化補助金（補助率2/3）」や自治体インバウンド補助金の対象経費として提案可能です。"
-ws1["B26"].font = Font(name=FONT_FAMILY, size=9, bold=True, color="166534")
+ws1["B27"] = "★ 中央線ラーメン戦略：荻窪〜立川の個人名店は「英語未対応＋ジブリ/井の頭/昭和記念公園の外国人急増」という超ブルーオーシャン！ランチ訪問で sample_ramen_pop.png（A4印刷）を直接手渡せば成約率が跳ね上がります。"
+ws1["B27"].font = Font(name=FONT_FAMILY, size=9, bold=True, color="C2410C")
 
 ws1.column_dimensions["A"].width = 3
-ws1.column_dimensions["B"].width = 44
-ws1.column_dimensions["C"].width = 22
+ws1.column_dimensions["B"].width = 48
+ws1.column_dimensions["C"].width = 24
 ws1.column_dimensions["D"].width = 18
-ws1.column_dimensions["E"].width = 46
+ws1.column_dimensions["E"].width = 50
 ws1.column_dimensions["F"].width = 20
 
 # ---------------------------------------------------------------------
-# SHEET 2: ② 全90店舗アタックリスト
+# SHEET 2: ② 全111店舗アタックリスト
 # ---------------------------------------------------------------------
-ws2 = wb.create_sheet(title="② 全90店舗アタックリスト")
+ws2 = wb.create_sheet(title="② 全111店舗アタックリスト")
 ws2.freeze_panes = "D2"
 
 s2_headers = [
     "No", "ティア分類", "店舗名", "エリア", "業態", "客単価",
     "進捗ステータス", "推奨ルート", "推奨オファー商材", "添付サンプル",
-    "Instagramアカウント", "公式Web / フォームURL", "電話番号",
-    "看板料理・こだわり", "【コピペ用】送信メッセージ本文（完成版）", "送信日・メモ"
+    "Instagram / Xアカウント", "公式Web / 食べログURL", "電話番号",
+    "看板料理・こだわり", "【コピペ用】送信メッセージ本文（完成版）", "インバウンド攻略メモ・送信日"
 ]
 
 for col_idx, h in enumerate(s2_headers, start=1):
@@ -323,46 +380,48 @@ for row_idx, s in enumerate(all_shops, start=2):
         cell = ws2.cell(row=row_idx, column=col_idx, value=val)
         cell.border = thin_border
         cell.font = regular_font
-        cell.alignment = Alignment(vertical="top", wrap_text=(col_idx in (2, 9, 10, 14, 15, 16)))
+        cell.alignment = Alignment(vertical="top", wrap_text=(col_idx in (2, 8, 9, 10, 14, 15, 16)))
 
-        # ティア色分け
         if col_idx == 2:
             cell.font = bold_font
             if s["tier"].startswith("Tier S"):
                 cell.fill = fill_tier_s
             elif s["tier"].startswith("Tier A"):
                 cell.fill = fill_tier_a
+            elif "中央線" in s["tier"]:
+                cell.fill = fill_tier_r_chuo
             else:
-                cell.fill = fill_tier_r
+                cell.fill = fill_tier_r_city
 
-        # 店舗名太字
         if col_idx == 3:
             cell.font = bold_font
 
-        # ステータス色分け
         if col_idx == 7:
             cell.font = bold_font
             if "送信済" in s["status"] or "成約" in s["status"]:
                 cell.fill = fill_done
+            elif "中央線" in s["status"]:
+                cell.fill = fill_tier_r_chuo
             else:
                 cell.fill = fill_todo
 
-        # Instagramハイパーリンク
-        if col_idx == 11 and val and val.startswith("@"):
-            handle = val.lstrip("@")
-            cell.hyperlink = f"https://www.instagram.com/{handle}/"
-            cell.font = link_font
+        if col_idx == 11 and val:
+            if val.startswith("@"):
+                cell.hyperlink = f"https://www.instagram.com/{val.lstrip('@')}/"
+                cell.font = link_font
+            elif val.startswith("X:@"):
+                cell.hyperlink = f"https://x.com/{val.replace('X:@', '')}"
+                cell.font = link_font
 
-        # Web URLハイパーリンク
         if col_idx == 12 and val and val.startswith("http"):
             cell.hyperlink = val
             cell.font = link_font
 
-    ws2.row_dimensions[row_idx].height = 42
+    ws2.row_dimensions[row_idx].height = 44
 
 ws2.auto_filter.ref = f"A1:P{len(all_shops) + 1}"
 
-col_widths_s2 = [6, 28, 26, 13, 18, 16, 24, 22, 34, 26, 22, 32, 15, 32, 55, 22]
+col_widths_s2 = [6, 32, 28, 12, 18, 16, 24, 26, 36, 26, 22, 34, 15, 34, 55, 36]
 for idx, w in enumerate(col_widths_s2, start=1):
     ws2.column_dimensions[get_column_letter(idx)].width = w
 
@@ -425,19 +484,15 @@ for col_idx, h in enumerate(s4_headers, start=1):
 ws4.row_dimensions[1].height = 26
 
 action_tasks = [
-    ("基盤整備（完了）", "11月下旬", "公式サイト（wakonyosai.com）・管理画面・Macカレンダー連携・GA4/Looker Studio構築", "wakonyosai.com / admin", "本番稼働・テスト済", "完了"),
-    ("基盤整備（完了）", "11/30〜12/01", "無料ハンドブック3P版（アレルギー確認＋補助金案内）＆ラーメン券売機POPサンプル完成", "free_handbook_sample.pdf / sample_ramen_pop.png", "全資材デスクトップ同期済", "完了"),
-    ("Week 1：ラーメン店＆浅草・上野集中アタック", "12/01〜12/06", "【Tier R】有名ラーメン店16店舗へPOPサンプル画像添付でInstagram DM / フォーム送信", "シート② No.75〜90 + sample_ramen_pop.png", "16店舗全件送信・返信2〜3件獲得", "進行中"),
-    ("Week 1：ラーメン店＆浅草・上野集中アタック", "12/01〜12/06", "【Tier A】浅草・上野・麻布の未送信専門店（No.22〜41）へInstagram DM送信", "シート② No.22〜41", "未送信14店舗へ送信完了", "進行中"),
-    ("Week 1：SNS発信", "12/01〜12/06", "Instagram Vol.2（おせち）・Vol.3（黒豆）・特別Tips（アレルギー確認）を投稿", "03_SNS・note集客コンテンツ", "計3本投稿・note返信交流", "進行中"),
+    ("基盤整備（完了）", "11月下旬〜12/01", "公式サイト・管理画面・Macカレンダー連携・3Pハンドブック・ラーメンPOPサンプル・全111店舗統合完了", "00_★最新の統合マスター資料", "すべて稼働・整備済", "完了"),
+    ("Week 1：★中央線ラーメン21店舗 即動集中アタック", "12/01〜12/06", "【最優先】荻窪〜立川の21店舗（No.75〜95）へInstagram/X DM送信＋近場（吉祥寺・三鷹・武蔵境・立川）はA4印刷POP持参でランチ訪問・手渡し", "シート② No.75〜95 + sample_ramen_pop.png（A4印刷）", "21店舗全件接触・即決2〜3件獲得", "進行中"),
+    ("Week 1：浅草・上野専門店DM＆SNS発信", "12/01〜12/06", "【Tier A】浅草・上野・麻布の未送信店舗（No.22〜41）へDM送信 ＋ Instagram Vol.2/3/Special投稿", "シート② No.22〜41 / 03_SNSコンテンツ", "14店舗送信・SNS3本投稿", "進行中"),
     ("Week 2：銀座・神楽坂＆商談ラッシュ", "12/07〜12/13", "【Tier S/A】銀座・日本橋・神楽坂・目黒の未送信名店（No.42〜57）へDM＆フォーム送信", "シート② No.42〜57", "16店舗全件アプローチ完了", "未着手"),
-    ("Week 2：銀座・神楽坂＆商談ラッシュ", "12/07〜12/13", "返信があった店舗へ試作シート送付＆Zoom無料相談（補助金2/3活用提案）を実施", "予約フォーム / Macカレンダー自動登録", "商談3〜4件・ラーメンPOP 1〜2件受注", "未着手"),
-    ("Week 2：SNS発信", "12/07〜12/13", "Instagram Vol.4（寒鰤）・Vol.5（白子）投稿＋note第3回公開", "03_SNS・note集客コンテンツ", "火木15:00厳守で投稿", "未着手"),
-    ("Week 3：京都・大阪エリア展開＆制作納品", "12/14〜12/20", "【Tier S/A】京都祇園・大阪北新地の名店（No.58〜74）へ一斉アプローチ", "シート② No.58〜74", "関西17店舗全件アプローチ完了", "未着手"),
-    ("Week 3：京都・大阪エリア展開＆制作納品", "12/14〜12/20", "受注したラーメンPOP（39,800円）および導入スプリント（18万円）の高速制作・納品", "PDF納品 / 着手金請求", "累計受注40〜50万円突破", "未着手"),
-    ("Week 3：SNS発信", "12/14〜12/20", "Instagram Vol.6（とらふぐ）・Vol.7（熱燗）投稿", "03_SNS・note集客コンテンツ", "年末繁忙期の駆け込み需要獲得", "未着手"),
-    ("Week 4：フォローアップ＆70万円着金達成", "12/21〜12/31", "11月・12月上旬送信済で未返信の有望店舗へ「無料ハンドブック3P版」の年末お礼フォロー", "シート② 送信済リスト（約50件）", "掘り起こし商談2〜3件獲得", "未着手"),
-    ("Week 4：フォローアップ＆70万円着金達成", "12/21〜12/31", "銀座稲葉様 おせちレッスン実施＆新規受注案件の最終納品・残額回収", "01_顧客案件_銀座稲葉 / 請求書", "月商70万円達成・1月予約枠確保", "未着手"),
+    ("Week 2：商談・POP高速制作納品", "12/07〜12/13", "中央線ラーメン店受注分（39,800円）の高速制作・納品 ＋ 和食店Zoom相談（補助金2/3提案）", "Macカレンダー予約連携 / 納品PDF", "ラーメンPOP 2〜3件納品・スプリント1件内定", "未着手"),
+    ("Week 2：SNS発信", "12/07〜12/13", "Instagram Vol.4（寒鰤）・Vol.5（白子）投稿 ＋ note第3回公開", "03_SNS・note集客コンテンツ", "火木15:00厳守", "未着手"),
+    ("Week 3：都心ラーメン＆京都・大阪展開", "12/14〜12/20", "【Tier S/A】京都・大阪（No.58〜74）＋【Tier R-都心】都心ラーメン（No.96〜111）へアプローチ", "シート② No.58〜74, 96〜111", "計33店舗アプローチ完了", "未着手"),
+    ("Week 3：制作納品＆銀座稲葉おせち準備", "12/14〜12/20", "受注案件（スプリント18万／お品書き／ラーメンPOP）の制作・請求＋銀座稲葉12月レッスン", "01_顧客案件_銀座稲葉", "累計受注50万円突破", "未着手"),
+    ("Week 4：掘り起こしフォロー＆70万円着金達成", "12/21〜12/31", "未返信の有望店舗へ「無料ハンドブック3P版」年末お礼フォロー＋全案件検収・着金回収", "シート② 全111店舗 / Looker Studio", "月商70万円達成・1月枠確保", "未着手"),
 ]
 
 for r_idx, row_vals in enumerate(action_tasks, start=2):
@@ -451,12 +506,12 @@ for r_idx, row_vals in enumerate(action_tasks, start=2):
             if val == "完了":
                 cell.fill = fill_done
             elif val == "進行中":
-                cell.fill = fill_tier_a
+                cell.fill = fill_tier_r_chuo
             else:
                 cell.fill = fill_todo
-    ws4.row_dimensions[r_idx].height = 30
+    ws4.row_dimensions[r_idx].height = 32
 
-for idx, w in enumerate([26, 14, 48, 34, 28, 12], start=1):
+for idx, w in enumerate([28, 14, 48, 34, 28, 12], start=1):
     ws4.column_dimensions[get_column_letter(idx)].width = w
 
 wb.save(OUT_XLSX)
@@ -464,28 +519,43 @@ print(f"Saved Unified Master Excel: {OUT_XLSX}")
 
 
 # =====================================================================
-# 4. 統合DMコピペ台帳 Markdown（全90店舗）生成
+# 5. 統合DMコピペ台帳 Markdown（全111店舗）生成
 # =====================================================================
 sent_cnt = sum(1 for s in all_shops if "送信済" in s["status"])
 tier_s_cnt = sum(1 for s in all_shops if s["tier"].startswith("Tier S"))
 tier_a_cnt = sum(1 for s in all_shops if s["tier"].startswith("Tier A"))
-tier_r_cnt = sum(1 for s in all_shops if s["tier"].startswith("Tier R"))
+tier_r_chuo_cnt = sum(1 for s in all_shops if "中央線" in s["tier"])
+tier_r_city_cnt = sum(1 for s in all_shops if "都心" in s["tier"])
 
 md_lines = [
-    "# 📘 和魂洋才（WAKONYOSAI）全90店舗 統合DM・営業コピペ台帳【最新版】",
+    "# 📘 和魂洋才（WAKONYOSAI）全111店舗 統合DM・営業コピペ台帳【最新版】",
     "",
     "**最終更新**: 2026年12月01日  ",
-    "**対象**: 高級料亭・旅館（Tier S）〜 ミドルアッパー専門店（Tier A）〜 行列・有名ラーメン店（Tier R）まで全90店舗を一元化",
+    "**対象**: ★中央線沿線ラーメン（荻窪〜立川：21店舗最優先）＋ ミドルアッパー専門店 ＋ 高級料亭・名店 ＋ 都心有名ラーメン店（全111店舗一元化）",
     "",
     "---",
     "",
     "## 📊 全体サマリー（2026/12/01 時点）",
     f"- **総ターゲット店舗数**: **{len(all_shops)} 店舗**",
-    f"  - 🥇 **Tier S（高級料亭・名店：客単価2万円〜）**: **{tier_s_cnt} 店舗**",
+    f"  - 🍜 **★Tier R-優先（中央線沿線ラーメン：荻窪〜立川）**: **{tier_r_chuo_cnt} 店舗** ← **英語未対応が大多数＆直接訪問もできる最優先ブルーオーシャン！**",
     f"  - 🥈 **Tier A（ミドルアッパー専門店：8,000円〜2万円）**: **{tier_a_cnt} 店舗**",
-    f"  - 🍜 **Tier R（有名・行列ラーメン店：券売機POP 39,800円）**: **{tier_r_cnt} 店舗**",
+    f"  - 🥇 **Tier S（高級料亭・名店：客単価2万円〜）**: **{tier_s_cnt} 店舗**",
+    f"  - 🏙️ **Tier R-都心（都心有名ラーメン店：銀座・新宿・渋谷等）**: **{tier_r_city_cnt} 店舗**",
     f"- **送信済（アプローチ完了）**: **{sent_cnt} 店舗**",
     f"- **未送信（これからの注力対象）**: **{len(all_shops) - sent_cnt} 店舗**",
+    "",
+    "---",
+    "",
+    "## 🚶‍♂️ 中央線沿線ラーメン店へ「ランチ訪問＋手渡し」する時の30秒トークスクリプト",
+    "※ `02_営業用サンプル＆無料配布特典/ラーメン店向け_券売機POPサンプル/sample_ramen_pop.png` をA4カラー印刷（ラミネートまたはクリアファイル入れ）して持参し、アイドルタイム（14:00〜15:00頃）または食後のお会計時に店主・店長へ直接渡すと、DMの10倍以上の確率で成約します！",
+    "",
+    "```text",
+    "ごちそうさまでした！めちゃくちゃ美味しかったです！",
+    "私、この中央線沿線で飲食店さんのインバウンド英語メニューや券売機ガイドを作っている和魂洋才の七夕と申します。",
+    "最近このあたりもジブリ帰りや外国のお客さんがすごく増えていますよね。",
+    "券売機の前で外国の方が迷うのを防ぐ『買い方＆こだわり英語POP』のサンプルを作ったので、もしよろしければ後ほど眺めてみてください！（※A4サンプルを手渡し）",
+    "うちは買い切り39,800円で、お店のラーメン写真とこだわりを入れて最短3日で作っているので、もし必要そうでしたら裏面（下）のQRかインスタからいつでもご連絡ください！ありがとうございました！",
+    "```",
     "",
     "---",
     "",
@@ -504,7 +574,7 @@ md_lines = [
     "※なお、全メニューの英語化やスタッフ研修は、国の「小規模事業者持続化補助金（最大2/3補助）」や自治体のインバウンド支援金を活用して、実質負担を大幅に抑えて導入いただくことも可能です。申請サポートも含め、もし何かお力になれることがございましたらお気軽にお声がけください！",
     "```",
     "",
-    "### ② 有名ラーメン店（Tier R）から返信が来た時（買い切り39,800円プラン）",
+    "### ② ラーメン店（Tier R）から返信が来た時（買い切り39,800円プラン）",
     "```text",
     "ご返信いただき誠にありがとうございます！和魂洋才の七夕でございます。",
     "外国人のお客様が増えると嬉しい反面、券売機の前で立ち止まってしまったり、忙しい営業中に英語で聞かれて手が止まってしまうのが一番大変ですよね。",
@@ -512,28 +582,37 @@ md_lines = [
     "本パッケージは、貴店のラーメン写真とお品書きを送っていただくだけで、以下のデータをすべてセットでお作りいたします。",
     "■ パッケージ内容（買い切り 39,800円 税込 / 納期3〜5日 / 納品後払い）",
     "① 券売機横・並び列用「英語の買い方＆メニュー解説POP（A4/A3対応高解像度PDF）」",
-    "② カウンター卓上用「麺の硬さ・替え玉・スープ割り 指差しシート（PDF）」",
+    "② カウンター卓上用「麺の硬さ・替え玉・油そば食べ方・お好み 指差しシート（PDF）」",
     "③ 店内掲示用「スープ・自家製麺・チャーシューのこだわり英語ストーリー（PDF）」",
     "",
-    "もしご興味がございましたら、貴店の一番の看板ラーメンのお写真やお品書きをこのDMでお送りいただければ、すぐに専用のレイアウト案を作成いたします！",
+    "同じ中央線沿線ですので、直接お店に伺って券売機を拝見しながらお打ち合わせすることも可能です。まずは看板ラーメンのお写真やお品書きをお送りいただければ、すぐに専用レイアウト案を作成いたします！",
     "```",
     "",
     "---",
     "",
-    "## 📋 全90店舗 リスト＆コピペ用メッセージ一覧",
+    "## 🔥 【最優先】中央線沿線 ラーメン名店 21店舗（No. 75〜95：荻窪〜立川）",
     ""
 ]
 
-for s in all_shops:
-    icon = "✅" if "送信済" in s["status"] else ("🍜" if s["tier"].startswith("Tier R") else "👉")
-    ig_link = f"[{s['ig']}](https://www.instagram.com/{s['ig'].lstrip('@')}/)" if s["ig"].startswith("@") else s["ig"]
+def append_shop_md(lines, s):
+    icon = "✅" if "送信済" in s["status"] else ("🔥" if "中央線" in s["tier"] else ("🍜" if "Tier R" in s["tier"] else "👉"))
+    if s["ig"].startswith("@"):
+        ig_link = f"[{s['ig']}](https://www.instagram.com/{s['ig'].lstrip('@')}/)"
+    elif s["ig"].startswith("X:@"):
+        ig_link = f"[{s['ig']}](https://x.com/{s['ig'].replace('X:@', '')})"
+    else:
+        ig_link = s["ig"]
     url_link = f"[{s['url']}]({s['url']})" if s["url"].startswith("http") else s["url"]
-    md_lines.extend([
+    lines.extend([
         f"### {icon} [{s['no']}] {s['name']} （{s['area']} / {s['genre']}）",
         f"- **ティア**: `{s['tier']}` ｜ **客単価**: {s['price']} ｜ **ステータス**: `{s['status']}`",
         f"- **推奨ルート**: **{s['route']}** ｜ **添付**: `{s['attachment']}`",
-        f"- **Instagram**: {ig_link} ｜ **Web**: {url_link} ｜ **TEL**: `{s['phone']}`",
+        f"- **SNS**: {ig_link} ｜ **Web**: {url_link} ｜ **TEL**: `{s['phone']}`",
         f"- **看板料理**: {s['specialty']}",
+    ])
+    if s["memo"]:
+        lines.append(f"- **💡 攻略ポイント**: {s['memo']}")
+    lines.extend([
         "- **【コピペ用メッセージ本文】**:",
         "```text",
         s["message"],
@@ -541,157 +620,170 @@ for s in all_shops:
         ""
     ])
 
+# 最優先の中央線ラーメン21店舗を一番上に掲載！
+for s in chuo_ramen_shops:
+    append_shop_md(md_lines, s)
+
+md_lines.extend([
+    "---",
+    "",
+    "## 📋 和食・専門店・高級料亭 74店舗（No. 1〜74）",
+    ""
+])
+for s in existing_shops:
+    append_shop_md(md_lines, s)
+
+md_lines.extend([
+    "---",
+    "",
+    "## 🏙️ 都心有名ラーメン店 16店舗（No. 96〜111）",
+    ""
+])
+for s in central_ramen_shops:
+    append_shop_md(md_lines, s)
+
 with open(OUT_MD, "w", encoding="utf-8") as f:
     f.write("\n".join(md_lines))
 print(f"Saved Unified Master Markdown: {OUT_MD}")
 
 
 # =====================================================================
-# 5. 統合アクションプラン＆営業ロードマップ PDF（全4ページ）生成
+# 6. 統合アクションプラン＆営業ロードマップ PDF（全3ページ）生成
 # =====================================================================
 PDF_HTML = f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>和魂洋才 統合アクションプラン＆営業ロードマップ【最新版】</title>
+<title>和魂洋才 統合アクションプラン＆営業ロードマップ【全111店舗最新版】</title>
 <style>
   @page {{
     size: A4 portrait;
-    margin: 10mm 13mm 10mm 13mm;
+    margin: 9.5mm 12.5mm 9.5mm 12.5mm;
   }}
   * {{ box-sizing: border-box; }}
   body {{
     font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
     color: #1e293b;
-    line-height: 1.45;
-    font-size: 8.3pt;
+    line-height: 1.42;
+    font-size: 8.1pt;
     margin: 0;
     padding: 0;
   }}
   .header {{
     border-bottom: 2px solid #0f172a;
-    padding-bottom: 5px;
-    margin-bottom: 10px;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
   }}
-  .brand {{ font-size: 13pt; font-weight: 700; color: #0f172a; font-family: "Hiragino Mincho ProN", serif; }}
-  .meta {{ font-size: 7.4pt; color: #64748b; }}
-  h1 {{ font-size: 13pt; margin: 0 0 6px 0; color: #0f172a; }}
-  h2 {{ font-size: 10pt; margin: 10px 0 5px 0; color: #0f172a; border-left: 4px solid #b45309; padding-left: 7px; }}
+  .brand {{ font-size: 12.8pt; font-weight: 700; color: #0f172a; font-family: "Hiragino Mincho ProN", serif; }}
+  .meta {{ font-size: 7.2pt; color: #64748b; }}
+  h2 {{ font-size: 9.6pt; margin: 9px 0 4px 0; color: #0f172a; border-left: 4px solid #b45309; padding-left: 7px; }}
   table {{
     width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
-    margin-bottom: 8px;
-    font-size: 7.6pt;
+    margin-bottom: 7px;
+    font-size: 7.4pt;
     word-break: break-word;
   }}
-  th {{ background-color: #0f172a; color: #ffffff; border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; font-weight: 700; }}
-  td {{ border: 1px solid #cbd5e1; padding: 4px 6px; vertical-align: top; }}
-  .lead-box {{ background: #fdfaf6; border-left: 3px solid #b45309; padding: 7px 10px; margin-bottom: 9px; font-size: 7.8pt; }}
-  .green-box {{ background: #f0fdf4; border: 1px solid #86efac; border-radius: 5px; padding: 7px 10px; margin-bottom: 9px; font-size: 7.8pt; color: #166534; }}
-  .tier-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }}
-  .tier-card {{ border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 9px; background: #ffffff; }}
-  .tier-title {{ font-weight: 700; font-size: 8.6pt; margin-bottom: 4px; }}
-  .badge {{ display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 6.8pt; font-weight: 700; }}
+  th {{ background-color: #0f172a; color: #ffffff; border: 1px solid #cbd5e1; padding: 3.5px 5.5px; text-align: left; font-weight: 700; }}
+  td {{ border: 1px solid #cbd5e1; padding: 3.5px 5.5px; vertical-align: top; }}
+  .lead-box {{ background: #fdfaf6; border-left: 3px solid #b45309; padding: 6px 9px; margin-bottom: 8px; font-size: 7.6pt; }}
+  .orange-box {{ background: #fff7ed; border: 1px solid #fb923c; border-radius: 5px; padding: 6px 9px; margin-bottom: 8px; font-size: 7.6pt; color: #9a3412; }}
+  .green-box {{ background: #f0fdf4; border: 1px solid #86efac; border-radius: 5px; padding: 6px 9px; margin-bottom: 8px; font-size: 7.6pt; color: #166534; }}
+  .tier-grid {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 8px; }}
+  .tier-card {{ border: 1px solid #cbd5e1; border-radius: 5px; padding: 6px 8px; background: #ffffff; }}
+  .tier-title {{ font-weight: 700; font-size: 8.3pt; margin-bottom: 3px; }}
+  .badge {{ display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 6.7pt; font-weight: 700; }}
+  .b-orange {{ background: #ffedd5; color: #c2410c; }}
   .b-gold {{ background: #fef3c7; color: #92400e; }}
   .b-blue {{ background: #dbeafe; color: #1e40af; }}
   .b-red {{ background: #fee2e2; color: #991b1b; }}
   .b-green {{ background: #dcfce7; color: #166534; }}
   .page-break {{ page-break-after: always; }}
-  .footer {{ margin-top: 8px; border-top: 1px solid #e2e8f0; padding-top: 4px; font-size: 7pt; color: #94a3b8; display: flex; justify-content: space-between; }}
-  .script-box {{ background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 7px 10px; font-size: 7.5pt; white-space: pre-wrap; margin-bottom: 8px; line-height: 1.45; }}
+  .footer {{ margin-top: 6px; border-top: 1px solid #e2e8f0; padding-top: 3px; font-size: 6.9pt; color: #94a3b8; display: flex; justify-content: space-between; }}
 </style>
 </head>
 <body>
 
-<!-- PAGE 1: 全体戦略・3ティア体制・月商70万円モデル -->
+<!-- PAGE 1 -->
 <div class="header">
   <div>
     <span class="brand">和魂洋才 ─ WAKONYOSAI ─</span>
-    <span style="font-size: 10.5pt; font-weight: 700; margin-left: 10px;">統合アクションプラン＆営業ロードマップ【2026年12月 最新版】</span>
+    <span style="font-size: 10pt; font-weight: 700; margin-left: 8px;">統合アクションプラン＆営業ロードマップ【全111店舗 最新版】</span>
   </div>
-  <div class="meta">全90店舗対応（高級店〜ラーメン店）｜完全一本化マスター</div>
+  <div class="meta">2026年12月改訂｜中央線ラーメン最優先＋全業態統合マスター</div>
 </div>
 
-<div class="lead-box">
-  <strong>【本マスター資料の役割】</strong><br>
-  これまで散在していた「アタックリスト」「30日間アクションプラン」「Instagramロードマップ」「ラーメン店営業マニュアル」を<strong>完全統合した唯一の最新マスター資料</strong>です。日々の進捗チェックと送信作業は、同フォルダ内のExcel（<code>和魂洋才_統合マスター管理表_全90店舗＆ロードマップ.xlsx</code>）と連動して進めます。
+<div class="orange-box">
+  <strong>🔥 【最重要ブルーオーシャン発見】なぜ「中央線沿線（荻窪〜立川）のラーメン名店」を最優先で攻めるのか？</strong><br>
+  都心の超有名観光店（無敵家・篝等）は既に英語対応済みのケースが多い一方、<strong>荻窪・阿佐ヶ谷・吉祥寺・三鷹・武蔵境・小金井・国分寺・国立・立川の実力派個人ラーメン店（21店舗）</strong>は、ジブリ美術館・井の頭公園・昭和記念公園帰りの外国人客が急増しているのに<strong>「英語メニュー・券売機ガイドがほぼ未対応」</strong>です。しかも直接アクセスできるため、<strong>ランチ訪問＋A4サンプルPOP手渡し</strong>で圧倒的な即決率を狙えます！
 </div>
 
-<h2>1. 全業態カバー「3ティア（Tier）攻略戦略」</h2>
+<h2>1. 全111店舗「4ティア攻略ポートフォリオ」</h2>
 <div class="tier-grid">
-  <div class="tier-card" style="border-top: 3px solid #d97706;">
-    <div class="tier-title"><span class="badge b-gold">Tier S</span> 高級料亭・名店（{tier_s_cnt}店舗）</div>
-    <div style="font-size: 7.4pt; color: #475569; margin-bottom: 4px;">客単価 2万円〜6万円（銀座・麻布・赤坂・京都・北新地）</div>
-    <ul style="margin: 0; padding-left: 14px; font-size: 7.4pt;">
-      <li><strong>主力商材：</strong>導入スプリント（18万円）/ 月額研修（10万円）</li>
-      <li><strong>フック：</strong>銀座稲葉様実績＋補助金（最大2/3補助）</li>
-    </ul>
+  <div class="tier-card" style="border-top: 3px solid #ea580c; background: #fffbf7;">
+    <div class="tier-title"><span class="badge b-orange">★最優先 Tier R-中央線</span> 沿線ラーメン名店（{tier_r_chuo_cnt}店舗）</div>
+    <div style="font-size: 7.2pt; color: #475569;">荻窪・阿佐ヶ谷・西荻窪・吉祥寺・三鷹・武蔵境・小金井・国分寺・国立・立川</div>
+    <div style="font-size: 7.2pt; margin-top: 3px;"><strong>商材：</strong>券売機＆こだわりPOP（買い切り39,800円）<br><strong>強み：</strong>油そば食べ方・家系コール・6種麺選び等の切実な悩みを即解決＋対面手渡し可能</div>
   </div>
   <div class="tier-card" style="border-top: 3px solid #0284c7;">
     <div class="tier-title"><span class="badge b-blue">Tier A</span> ミドルアッパー専門店（{tier_a_cnt}店舗）</div>
-    <div style="font-size: 7.4pt; color: #475569; margin-bottom: 4px;">客単価 8,000円〜2万円（カウンター鮨・天ぷら・焼鳥・割烹）</div>
-    <ul style="margin: 0; padding-left: 14px; font-size: 7.4pt;">
-      <li><strong>主力商材：</strong>看板料理3品4,980円〜 / お品書き英訳2.5万円〜</li>
-      <li><strong>フック：</strong>個別サンプル画像＋補助金活用＋無料3Pハンドブック</li>
-    </ul>
+    <div style="font-size: 7.2pt; color: #475569;">客単価 8,000円〜2万円（カウンター鮨・天ぷら・焼鳥・割烹）</div>
+    <div style="font-size: 7.2pt; margin-top: 3px;"><strong>商材：</strong>看板料理3品4,980円〜 / 導入スプリント18万円<br><strong>強み：</strong>補助金（最大2/3補助）＋個別サンプル画像＋無料3Pハンドブック</div>
+  </div>
+  <div class="tier-card" style="border-top: 3px solid #d97706;">
+    <div class="tier-title"><span class="badge b-gold">Tier S</span> 高級料亭・名店（{tier_s_cnt}店舗）</div>
+    <div style="font-size: 7.2pt; color: #475569;">客単価 2万円〜6万円（銀座・麻布・赤坂・京都・北新地）</div>
+    <div style="font-size: 7.2pt; margin-top: 3px;"><strong>商材：</strong>導入スプリント18万円 / 月額研修10万円<br><strong>強み：</strong>銀座稲葉様のリアル指導実績＋補助金2/3活用提案</div>
   </div>
   <div class="tier-card" style="border-top: 3px solid #dc2626;">
-    <div class="tier-title"><span class="badge b-red">Tier R</span> 有名・行列ラーメン店（{tier_r_cnt}店舗）</div>
-    <div style="font-size: 7.4pt; color: #475569; margin-bottom: 4px;">客単価 1,000円〜2,000円（銀座・新宿・渋谷・浅草・池袋）</div>
-    <ul style="margin: 0; padding-left: 14px; font-size: 7.4pt;">
-      <li><strong>主力商材：</strong>券売機＆こだわりストーリーPOP（買い切り39,800円）</li>
-      <li><strong>フック：</strong><code>sample_ramen_pop.png</code> 添付で一発理解・即決狙い</li>
-    </ul>
+    <div class="tier-title"><span class="badge b-red">Tier R-都心</span> 都心有名ラーメン店（{tier_r_city_cnt}店舗）</div>
+    <div style="font-size: 7.2pt; color: #475569;">銀座・浅草・上野・新宿・渋谷・六本木・池袋・秋葉原</div>
+    <div style="font-size: 7.2pt; margin-top: 3px;"><strong>商材：</strong>券売機＆こだわりストーリーPOP（39,800円）<br><strong>強み：</strong>既存の機械翻訳POPから「職人の魂が伝わる英語」への刷新提案</div>
   </div>
-</div>
-
-<div class="green-box">
-  <strong>💰 補助金フック（Tier S・Tier A の成約率を劇的に引き上げる武器）：</strong><br>
-  国の「小規模事業者持続化補助金（補助率2/3、上限50万〜200万円）」や東京都インバウンド対応力強化支援事業の対象経費（多言語メニュー・英語HP・販路開拓）として活用可能です。「実質3分の1の自己負担で導入できます」という案内をWebサイト・ハンドブック・DM返信すべてに標準搭載済みです。
 </div>
 
 <h2>2. 2026年12月 月商70万円 達成シミュレーション</h2>
 <table>
   <thead>
     <tr>
-      <th style="width: 38%;">商品・サービス柱</th>
-      <th style="width: 18%;">対象ティア</th>
-      <th style="width: 15%;">単価目安</th>
-      <th style="width: 11%;">目標件数</th>
-      <th style="width: 18%;">想定売上</th>
+      <th style="width: 40%;">商品・サービス柱</th>
+      <th style="width: 22%;">対象ティア</th>
+      <th style="width: 14%;">単価目安</th>
+      <th style="width: 9%;">目標</th>
+      <th style="width: 15%;">想定売上</th>
     </tr>
   </thead>
   <tbody>
+    <tr style="background: #fff7ed;">
+      <td><strong>① 中央線ラーメン 券売機＆こだわりPOPパック（最速回収柱）</strong></td>
+      <td>★Tier R-優先（中央線）</td>
+      <td>39,800円</td>
+      <td>5件</td>
+      <td><strong>199,000円</strong></td>
+    </tr>
     <tr>
-      <td><strong>① おもてなし英語 導入スプリント（全部入り）</strong></td>
+      <td><strong>② おもてなし英語 導入スプリント（全部入り・補助金2/3対象）</strong></td>
       <td>Tier S / Tier A</td>
       <td>180,000円</td>
       <td>2件</td>
       <td><strong>360,000円</strong></td>
     </tr>
     <tr>
-      <td><strong>② ラーメン店 券売機＆こだわりPOPパック</strong></td>
-      <td>Tier R（ラーメン）</td>
-      <td>39,800円</td>
-      <td>4件</td>
-      <td><strong>159,200円</strong></td>
-    </tr>
-    <tr>
-      <td><strong>③ 季節のお品書き英訳 / 指差しガイド制作</strong></td>
-      <td>Tier S / Tier A</td>
-      <td>50,000円</td>
-      <td>2件</td>
-      <td><strong>100,000円</strong></td>
-    </tr>
-    <tr>
-      <td><strong>④ 既存・月額顧問レッスン（銀座稲葉様 等）</strong></td>
+      <td><strong>③ 既存・月額顧問レッスン（銀座稲葉様 ほか）</strong></td>
       <td>Tier S（継続）</td>
       <td>100,000円</td>
       <td>1件</td>
+      <td><strong>100,000円</strong></td>
+    </tr>
+    <tr>
+      <td><strong>④ 季節のお品書き英訳 / 指差しガイド制作</strong></td>
+      <td>Tier S / Tier A</td>
+      <td>50,000円</td>
+      <td>2件</td>
       <td><strong>100,000円</strong></td>
     </tr>
     <tr>
@@ -703,11 +795,15 @@ PDF_HTML = f"""<!DOCTYPE html>
     </tr>
     <tr style="background: #dcfce7;">
       <td colspan="3"><strong>【合計】2026年12月 目標売上シミュレーション</strong></td>
-      <td><strong>13件</strong></td>
-      <td><strong>739,120円</strong></td>
+      <td><strong>14件</strong></td>
+      <td><strong>778,920円</strong></td>
     </tr>
   </tbody>
 </table>
+
+<div class="green-box">
+  <strong>💰 補助金フック（国の小規模事業者持続化補助金）：</strong> Tier S・Tier A の導入スプリント（18万円）や英語HP制作は、最大2/3補助の対象経費として案内可能。実質自己負担6万円〜で導入できる訴求をWeb・ハンドブック・DMすべてに実装済です。
+</div>
 
 <div class="footer">
   <span>和魂洋才（WAKONYOSAI）— https://wakonyosai.com</span>
@@ -715,49 +811,49 @@ PDF_HTML = f"""<!DOCTYPE html>
 </div>
 <div class="page-break"></div>
 
-<!-- PAGE 2: 12月週次アクションプラン ＆ SNS発信ロードマップ -->
+<!-- PAGE 2 -->
 <div class="header">
   <div>
     <span class="brand">和魂洋才 ─ WAKONYOSAI ─</span>
-    <span style="font-size: 10.5pt; font-weight: 700; margin-left: 10px;">12月週次アクションプラン ＆ SNS発信ロードマップ</span>
+    <span style="font-size: 10pt; font-weight: 700; margin-left: 8px;">12月週次アクションプラン ＆ SNS発信ロードマップ</span>
   </div>
-  <div class="meta">ノンボイス特化（Instagram DM・Webフォーム・note・無料DL連動）</div>
+  <div class="meta">中央線沿線即動（対面・DM）✕ ノンボイス営業 ✕ SNS全12回連動</div>
 </div>
 
-<h2>3. 12月 週次実行スケジュール（ノンボイス営業＋制作納品）</h2>
+<h2>3. 12月 週次実行スケジュール</h2>
 <table>
   <thead>
     <tr>
-      <th style="width: 14%;">期間</th>
+      <th style="width: 13%;">期間</th>
       <th style="width: 24%;">重点テーマ</th>
-      <th style="width: 44%;">具体的な実行アクション</th>
+      <th style="width: 45%;">具体的な実行アクション</th>
       <th style="width: 18%;">目標KPI</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
+    <tr style="background: #fff7ed;">
       <td><strong>Week 1</strong><br>12/01〜12/06</td>
-      <td><span class="badge b-red">最優先</span> ラーメン16店＆浅草・上野集中アタック</td>
-      <td>① Tier R（No.75〜90）へ <code>sample_ramen_pop.png</code> 添付でDM/フォーム送信<br>② Tier A 浅草・上野・麻布の未送信（No.22〜41）へDM送信<br>③ noteおせち記事の読者コメント返信＆特別Tips画像投稿</td>
-      <td>送信 30件<br>返信 4〜5件<br>ラーメンPOP 1件成約</td>
+      <td><span class="badge b-orange">★最優先</span> 中央線ラーメン21店舗へ集中アタック</td>
+      <td>① 荻窪〜立川（No.75〜95）のIG/X持ち店舗へ <code>sample_ramen_pop.png</code> 添付DM<br>② 近場（吉祥寺えん寺・洞くつ家・三鷹みたか・武蔵境珍々亭・立川鏡花等）はA4印刷POP持参でランチ訪問＋直接手渡し<br>③ 浅草・上野専門店（No.22〜41）へDM送信 ＋ IG特別Tips投稿</td>
+      <td>中央線21店全接触<br>浅草・上野14店送信<br>ラーメンPOP 2件成約</td>
     </tr>
     <tr>
       <td><strong>Week 2</strong><br>12/07〜12/13</td>
       <td><span class="badge b-blue">本命</span> 銀座・神楽坂アタック＆商談ラッシュ</td>
-      <td>① 銀座・日本橋・神楽坂・目黒の未送信名店（No.42〜57）へ送信<br>② 返信店舗へZoom無料相談（補助金2/3活用＋ハンドブック3P版提示）<br>③ 受注したラーメンPOPの制作＆納品（納期3〜5日）</td>
-      <td>送信 16件<br>商談 3〜4件<br>スプリント1件内定</td>
+      <td>① 銀座・日本橋・神楽坂・目黒の未送信名店（No.42〜57）へ送信<br>② 受注した中央線ラーメンPOP（39,800円）を最短3日で高速制作・納品<br>③ 和食店Zoom相談（補助金2/3活用＋全3Pハンドブック提示）</td>
+      <td>送信 16件<br>POP 2〜3件納品<br>スプリント1件内定</td>
     </tr>
     <tr>
       <td><strong>Week 3</strong><br>12/14〜12/20</td>
-      <td><span class="badge b-gold">拡大</span> 京都・大阪展開＆高速納品フェーズ</td>
-      <td>① 京都祇園・大阪北新地（No.58〜74）へ一斉アプローチ<br>② 受注案件（スプリント／お品書き／POP）の制作・納品＆請求<br>③ 銀座稲葉様 12月おせちレッスンの最終準備・実施</td>
-      <td>送信 17件<br>累計受注 45万円〜</td>
+      <td><span class="badge b-gold">拡大</span> 京都・大阪＆都心ラーメン展開</td>
+      <td>① 京都祇園・大阪北新地（No.58〜74）＋都心ラーメン（No.96〜111）へ送信<br>② 受注案件（導入スプリント・お品書き・POP）の制作納品＆請求<br>③ 銀座稲葉様 12月おせちレッスンの最終準備・実施</td>
+      <td>計33店舗アプローチ<br>累計受注 50万円〜</td>
     </tr>
     <tr>
       <td><strong>Week 4</strong><br>12/21〜12/31</td>
       <td><span class="badge b-green">回収</span> 掘り起こしフォロー＆70万円着金達成</td>
-      <td>① 過去送信済・未返信の有望店舗へ「年末お礼＋無料3Pハンドブック」再送<br>② 全納品案件の検収・残額回収および1月分予約枠の確保<br>③ Looker Studio / GA4で12月の流入元・CVRを振り返り</td>
-      <td>月商 70万円達成<br>全90店舗一巡完了</td>
+      <td>① 過去送信済・未返信の有望店舗へ「無料3Pハンドブック」年末フォロー<br>② 全納品案件の検収・残額回収および1月分予約枠の確保<br>③ Looker Studio / GA4で12月の流入元・CVRを振り返り</td>
+      <td>月商 70万円達成<br>全111店舗一巡完了</td>
     </tr>
   </tbody>
 </table>
@@ -768,8 +864,8 @@ PDF_HTML = f"""<!DOCTYPE html>
     <tr>
       <th style="width: 9%;">回</th>
       <th style="width: 15%;">予定日時</th>
-      <th style="width: 34%;">テーマ・企画タイトル</th>
-      <th style="width: 28%;">使用画像ファイル</th>
+      <th style="width: 35%;">テーマ・企画タイトル</th>
+      <th style="width: 27%;">使用画像ファイル</th>
       <th style="width: 14%;">ステータス</th>
     </tr>
   </thead>
@@ -795,13 +891,13 @@ PDF_HTML = f"""<!DOCTYPE html>
 </div>
 <div class="page-break"></div>
 
-<!-- PAGE 3: 毎日の運用ルーティン ＆ フォルダマップ -->
+<!-- PAGE 3 -->
 <div class="header">
   <div>
     <span class="brand">和魂洋才 ─ WAKONYOSAI ─</span>
-    <span style="font-size: 10.5pt; font-weight: 700; margin-left: 10px;">毎日の営業ルーティン ＆ フォルダ運用ガイド</span>
+    <span style="font-size: 10pt; font-weight: 700; margin-left: 8px;">毎日の黄金ルーティン ＆ 整理済みフォルダ構成マップ</span>
   </div>
-  <div class="meta">迷わず動ける日次チェックリスト＆整理整頓マップ</div>
+  <div class="meta">迷わず動ける日次ガイド＆デスクトップ管理ルール</div>
 </div>
 
 <h2>5. 毎日60分で完結する「黄金の営業ルーティン」</h2>
@@ -816,37 +912,37 @@ PDF_HTML = f"""<!DOCTYPE html>
   <tbody>
     <tr>
       <td><strong>午前（10:00〜11:00）</strong><br>30分</td>
-      <td>新規アタック送信<br>（1日 5〜8店舗）</td>
-      <td>① 統合Excelの「② 全90店舗アタックリスト」を開き、未送信店舗を5〜8件選ぶ<br>② 相手のInstagram最新投稿に「いいね」を1回押し、コピペ本文（ラーメン店は <code>sample_ramen_pop.png</code> 添付）を送信<br>③ 送信完了後、Excelの「進捗ステータス」を <code>送信済（12/XX IG-DM）</code> に更新</td>
+      <td>新規DM・フォーム送信<br>（1日 5〜8店舗）</td>
+      <td>① 統合Excelの「② 全111店舗アタックリスト」を開き、未送信店舗を5〜8件選ぶ<br>② 相手の最新投稿に「いいね」を押してからコピペ本文（ラーメン店は <code>sample_ramen_pop.png</code> 添付）を送信<br>③ 送信後、Excelの「進捗ステータス」を <code>送信済（12/XX IG-DM）</code> に更新</td>
+    </tr>
+    <tr style="background: #fff7ed;">
+      <td><strong>昼下がり（13:30〜15:00）</strong><br>週2〜3日</td>
+      <td>中央線ラーメン店<br>ランチ訪問＆POP手渡し</td>
+      <td>① <code>sample_ramen_pop.png</code> をA4カラー印刷してクリアファイルに入れて持参<br>② ピークを外した14時頃に食事を楽しみ、会計時に「英語POPのサンプルです！」と30秒で直接手渡し（圧倒的高確率！）</td>
     </tr>
     <tr>
-      <td><strong>午後（14:30〜15:00）</strong><br>15分</td>
-      <td>SNS投稿＆返信確認<br>（火・木は必須）</td>
-      <td>① 火・木は15:00に <code>03_SNS・note集客コンテンツ</code> から予定の画像を投稿<br>② Instagram DM・noteコメント・メール（<code>tanabata119@mac.com</code>）の返信を確認<br>③ 予約が入った場合は、通知メール内の「📅 Macカレンダーに追加」リンクを1クリック</td>
-    </tr>
-    <tr>
-      <td><strong>夕方（17:00〜17:15）</strong><br>15分</td>
-      <td>管理画面＆KPI確認</td>
-      <td>① <code>https://wakonyosai.com/admin</code> と Looker Studio で当日のアクセス・DL数を確認<br>② 統合Excelの「① KPI＆進捗ダッシュボード」で進捗率を確認し、翌日の送信対象をマーク</td>
+      <td><strong>午後（15:00〜17:15）</strong><br>15〜30分</td>
+      <td>SNS投稿＆返信・KPI確認</td>
+      <td>① 火・木15:00にInstagram投稿／DM・noteコメント・メール返信対応<br>② 予約通知メールの「📅 Macカレンダーに追加」リンクを1クリック<br>③ 管理画面（<code>wakonyosai.com/admin</code>）と統合Excel①のKPI進捗を確認</td>
     </tr>
   </tbody>
 </table>
 
-<h2>6. 整理完了！デスクトップフォルダ構成マップ（迷わない設計）</h2>
+<h2>6. デスクトップフォルダ構成マップ（全6フォルダ・迷わない設計）</h2>
 <table>
   <thead>
     <tr>
-      <th style="width: 36%;">フォルダ名</th>
-      <th style="width: 64%;">中に入っているファイルと用途</th>
+      <th style="width: 38%;">フォルダ名</th>
+      <th style="width: 62%;">中に入っているファイルと用途</th>
     </tr>
   </thead>
   <tbody>
     <tr style="background: #fef3c7;">
-      <td><strong>★00_最新の統合マスター資料</strong><br>（まずはここを開く！）</td>
+      <td><strong>00_★最新の統合マスター資料（まずはここを開く）</strong></td>
       <td>
-        ・<code>和魂洋才_統合マスター管理表_全90店舗＆ロードマップ.xlsx</code>（<strong>★最重要・日々更新用</strong>）<br>
+        ・<code>和魂洋才_統合マスター管理表_全111店舗＆ロードマップ.xlsx</code>（<strong>★最重要・日々更新用</strong>）<br>
         ・<code>和魂洋才_統合アクションプラン＆営業ロードマップ_最新版.pdf</code>（本PDF）<br>
-        ・<code>和魂洋才_全90店舗_DMコピペ台帳_最新版.md</code>（テキスト閲覧・コピペ用）
+        ・<code>和魂洋才_全111店舗_DMコピペ台帳_最新版.md</code>（テキスト閲覧・コピペ用）
       </td>
     </tr>
     <tr>
@@ -858,7 +954,7 @@ PDF_HTML = f"""<!DOCTYPE html>
       <td>
         ・<code>無料ハンドブック_最新版/free_handbook_sample.pdf</code>（全3P・アレルギー確認＆補助金入）<br>
         ・<code>和食店向け_個別サンプルカード（21店舗）/</code>（No.1〜21の店舗別画像）<br>
-        ・<code>ラーメン店向け_券売機POPサンプル/sample_ramen_pop.png</code>（ラーメン店DM添付用）
+        ・<code>ラーメン店向け_券売機POPサンプル/sample_ramen_pop.png</code>（★A4印刷・DM添付用）
       </td>
     </tr>
     <tr>
@@ -873,8 +969,8 @@ PDF_HTML = f"""<!DOCTYPE html>
       <td>本番サイト稼働ファイル（<code>index.html</code>, <code>admin.html</code>, 背景画像類）</td>
     </tr>
     <tr style="background: #f1f5f9;">
-      <td><strong>99_旧資料アーカイブ（不要・過去版）</strong></td>
-      <td>重複していた旧PDF・旧74店舗リスト（CSV/Excel/MD）を安全に退避。通常業務では開く必要なし。</td>
+      <td><strong>99_旧資料アーカイブ（不要・過去バージョン）</strong></td>
+      <td>過去の旧版ファイル（旧74店版・旧90店版など）を安全に退避。通常業務では開く必要なし。</td>
     </tr>
   </tbody>
 </table>
